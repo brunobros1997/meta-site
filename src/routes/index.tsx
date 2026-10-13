@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Boxes, Layers3, Ruler, MessagesSquare, PencilR
 import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/brand";
 import { QuoteButton } from "@/components/quote-button";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { siteConfig } from "@/lib/site-config";
 import hero from "@/assets/warehouse-hero.jpg";
 import pallet from "@/assets/pallet-racks.jpg";
