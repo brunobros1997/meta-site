@@ -87,17 +87,18 @@
 .industrial-button-link:hover { color: var(--primary); }
 .industrial-button-link svg { color: var(--primary); }
 .mobile-menu-toggle { display: none; }
-.hero { position: relative; min-height: 610px; overflow: hidden; color: var(--on-industrial); background: var(--industrial); }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--photo-shade) 0%, color-mix(in oklch, var(--photo-shade) 75%, transparent) 35%, var(--photo-clear) 72%); }
-.hero-inner { position: relative; z-index: 1; padding-block: 68px 64px; }
+.hero { position: relative; min-height: 640px; overflow: hidden; color: var(--on-industrial); background: var(--industrial); }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 55%; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--photo-shade) 0%, color-mix(in oklch, var(--photo-shade) 82%, transparent) 26%, color-mix(in oklch, var(--photo-shade) 40%, transparent) 50%, var(--photo-clear) 76%); }
+.hero-inner { position: relative; z-index: 1; padding-block: 78px 72px; }
 .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 2px; color: var(--primary); display: flex; align-items: center; gap: 12px; line-height: 1.6; }
 .eyebrow::before { content: ''; width: 25px; height: 2px; background: var(--primary); flex-shrink: 0; }
 .hero .eyebrow, .differentials .eyebrow, .final-cta .eyebrow { color: var(--primary-on-dark); }
 .hero .eyebrow::before, .differentials .eyebrow::before, .final-cta .eyebrow::before { background: var(--primary-on-dark); }
-.hero h1 { font-family: var(--font-display); font-size: 62px; font-weight: 600; line-height: 1.03; text-transform: uppercase; max-width: 615px; margin-block: 24px; letter-spacing: 0; }
+.hero h1 { font-family: var(--font-display); font-size: 50px; font-weight: 600; line-height: 1.05; text-transform: uppercase; max-width: 560px; margin-block: 22px 20px; letter-spacing: 0; }
 .hero h1 span { color: var(--primary-on-dark); }
-.hero-description { font-size: 14px; line-height: 1.9; color: var(--industrial-muted); max-width: 440px; }
+.hero-description { font-size: 14px; line-height: 1.9; color: var(--industrial-muted); max-width: 430px; }
+.hero-description strong { color: var(--on-industrial); font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 29px; }
 .photo-caption { position: absolute; bottom: 15px; right: 28px; z-index: 2; font-size: 9px; color: var(--on-industrial); background: var(--photo-shade); padding: 4px 8px; }
 .specialties { background: var(--industrial); color: var(--on-industrial); border-top: 1px solid var(--industrial-line); }
