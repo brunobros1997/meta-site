@@ -59,8 +59,8 @@ function Index() {
         <img className="hero-photo" src={hero} alt="Galpão com estruturas porta pallets, longarinas laranja e mercadorias armazenadas — imagem ilustrativa" width={1920} height={1024} fetchPriority="high" />
         <div className="container hero-inner">
           <p className="eyebrow">INTELIGÊNCIA EM ARMAZENAGEM</p>
-          <h1 id="hero-title">Estruturas de<br />armazenagem para<br />uma operação<br /><span>mais eficiente.</span></h1>
-          <p className="hero-description">Porta pallets, mini porta pallets e projetos de armazenagem desenvolvidos para aproveitar melhor seu espaço e organizar sua operação.</p>
+          <h1 id="hero-title">Estruturas de armazenagem<br />para uma operação<br /><span>mais eficiente.</span></h1>
+          <p className="hero-description"><strong>Porta pallets, mini porta pallets e projetos de armazenagem</strong> desenvolvidos para aproveitar melhor seu espaço e organizar sua operação.</p>
           <div className="hero-actions">
             <QuoteButton />
             <Button asChild variant="industrialOutline"><a href="#solucoes">CONHECER SOLUÇÕES<ArrowDown aria-hidden="true" /></a></Button>
