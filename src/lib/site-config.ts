@@ -5,6 +5,8 @@ export const siteConfig = {
   email: "",
   cnpj: "",
   commercialInfo: "",
+  /** Names of companies already served. The "Clientes atendidos" section only appears when this list has entries. */
+  clients: [] as string[],
 };
 
 export function getWhatsAppUrl(product?: string) {
