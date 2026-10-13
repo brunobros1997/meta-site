@@ -168,9 +168,8 @@
   html { scroll-padding-top: 20px; }
   .container { width: calc(100% - 40px); }
   .site-header { height: 76px; }
-  .brand-wordmark { font-size: 24px; }
-  .brand-wordmark span { font-size: 8px; }
-  .brand-mark { width: 32px; }
+  .brand-logo { height: 28px; }
+  .footer-brand .brand-logo { height: 26px; }
   .desktop-nav { display:none; }
   .mobile-menu-toggle { display:inline-flex; background:transparent; color:var(--on-industrial); }
   .mobile-nav { display:flex; position:absolute; top:76px; left:0; width:100%; background:var(--industrial-deep); padding:24px 20px; border-bottom:1px solid var(--industrial-line); flex-direction:column; gap:24px; }
