@@ -3,6 +3,10 @@
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
 
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("/__l5e/assets-v1/f5517203-a95d-4cf2-b42d-16d77e0e8cbf/otimiza-display.ttf") format("truetype"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("/__l5e/assets-v1/9981ce6c-2e96-4d82-9a32-74f44831d24e/otimiza-body.ttf") format("truetype"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("/__l5e/assets-v1/1e7d3f51-0ba4-465e-90eb-3616a1d67cbe/otimiza-bold.ttf") format("truetype"); }
+
 @theme inline {
   --font-sans: "Manrope", Arial, sans-serif;
   --font-display: "Barlow Condensed", Arial, sans-serif;
@@ -174,7 +178,7 @@
   .hero::after { background: linear-gradient(90deg, var(--photo-shade), color-mix(in oklch, var(--photo-shade) 50%, transparent)); }
   .hero-inner { padding-top: 49px; padding-bottom: 51px; }
   .hero .eyebrow { font-size: 8px; letter-spacing:1.2px; }
-  .hero h1 { font-size: 47px; max-width: 355px; margin-top: 23px; margin-bottom: 23px; line-height:1.05; }
+  .hero h1 { font-size: 43px; max-width: 355px; margin-top: 23px; margin-bottom: 23px; line-height:1.05; }
   .hero-description { font-size: 12px; line-height: 1.9; max-width:320px; }
   .hero-actions { gap: 10px; margin-top: 26px; }
   .hero-actions .industrial-button, .hero-actions .industrial-button-outline { padding-inline:14px; font-size:9px; height:46px; }
