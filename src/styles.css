@@ -100,7 +100,7 @@
 .hero-description { font-size: 13px; line-height: 1.85; color: var(--industrial-muted); max-width: 400px; text-wrap: balance; }
 .hero-description strong { color: var(--on-industrial); font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 29px; }
-.photo-caption { position: absolute; bottom: 15px; right: 28px; z-index: 2; font-size: 9px; color: var(--on-industrial); background: var(--photo-shade); padding: 4px 8px; }
+.photo-caption { position: absolute; bottom: 15px; left: 28px; z-index: 2; font-size: 9px; color: var(--on-industrial); background: var(--photo-shade); padding: 4px 8px; }
 .specialties { background: var(--industrial); color: var(--on-industrial); border-top: 1px solid var(--industrial-line); }
 .specialties-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 25px; }
 .specialty { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; }
