@@ -18,6 +18,7 @@
   --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-on-dark: var(--primary-on-dark);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -38,8 +39,9 @@
 :root {
   --background: oklch(0.989 0 0);
   --foreground: oklch(0.22 0.004 255);
-  --primary: oklch(0.7 0.195 46);
-  --primary-foreground: oklch(0.16 0.004 255);
+  --primary: oklch(0.569 0.198 33);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-on-dark: oklch(0.62 0.19 33);
   --secondary: oklch(0.955 0.002 255);
   --muted: oklch(0.955 0.002 255);
   --muted-foreground: oklch(0.49 0.005 255);
@@ -76,7 +78,7 @@
 .footer-brand .brand-logo { height: 30px; margin-bottom: 4px; }
 .desktop-nav { display: flex; align-items: center; gap: 34px; }
 .desktop-nav > a { color: var(--industrial-muted); font-size: 13px; transition: color .2s; }
-.desktop-nav > a:hover, .footer-links a:hover { color: var(--primary); }
+.desktop-nav > a:hover, .footer-links a:hover { color: var(--primary-on-dark); }
 .industrial-button { background: var(--primary); color: var(--primary-foreground); border-radius: 3px; font-size: 11px; font-weight: 800; height: 49px; padding: 0 23px; box-shadow: none; letter-spacing: .6px; }
 .industrial-button:hover { background: color-mix(in oklch, var(--primary) 87%, var(--on-industrial)); }
 .industrial-button-outline { height: 49px; border: 1px solid var(--industrial-line); background: transparent; color: var(--on-industrial); border-radius: 3px; padding: 0 23px; font-size: 11px; font-weight: 700; letter-spacing: .6px; }
@@ -91,15 +93,17 @@
 .hero-inner { position: relative; z-index: 1; padding-block: 68px 64px; }
 .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 2px; color: var(--primary); display: flex; align-items: center; gap: 12px; line-height: 1.6; }
 .eyebrow::before { content: ''; width: 25px; height: 2px; background: var(--primary); flex-shrink: 0; }
+.hero .eyebrow, .differentials .eyebrow, .final-cta .eyebrow { color: var(--primary-on-dark); }
+.hero .eyebrow::before, .differentials .eyebrow::before, .final-cta .eyebrow::before { background: var(--primary-on-dark); }
 .hero h1 { font-family: var(--font-display); font-size: 62px; font-weight: 600; line-height: 1.03; text-transform: uppercase; max-width: 615px; margin-block: 24px; letter-spacing: 0; }
-.hero h1 span { color: var(--primary); }
+.hero h1 span { color: var(--primary-on-dark); }
 .hero-description { font-size: 14px; line-height: 1.9; color: var(--industrial-muted); max-width: 440px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 29px; }
 .photo-caption { position: absolute; bottom: 15px; right: 28px; z-index: 2; font-size: 9px; color: var(--on-industrial); background: var(--photo-shade); padding: 4px 8px; }
 .specialties { background: var(--industrial); color: var(--on-industrial); border-top: 1px solid var(--industrial-line); }
 .specialties-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 25px; }
 .specialty { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; }
-.specialty svg { width: 20px; height: 20px; color: var(--primary); stroke-width: 1.5; }
+.specialty svg { width: 20px; height: 20px; color: var(--primary-on-dark); stroke-width: 1.5; }
 .specialty + .specialty { border-left: 1px solid var(--industrial-line); padding-left: 50px; }
 .specialties-note { color: var(--industrial-muted); font-size: 10px; }
 .section { padding-block: 89px; }
@@ -121,7 +125,7 @@
 .differentials .section-heading > p { color: var(--industrial-muted); }
 .differential-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 36px; margin-top: 52px; }
 .differential { border-top: 1px solid var(--industrial-line); padding-top: 26px; }
-.differential svg { width: 26px; height: 26px; color: var(--primary); stroke-width: 1.5; margin-bottom: 22px; }
+.differential svg { width: 26px; height: 26px; color: var(--primary-on-dark); stroke-width: 1.5; margin-bottom: 22px; }
 .differential h3 { font-size: 14px; font-weight: 700; margin-bottom: 13px; }
 .differential p { font-size: 12px; color: var(--industrial-muted); line-height: 1.9; }
 .project-gallery { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
@@ -149,6 +153,8 @@
 .footer-links a, .footer-contact p { font-size: 11px; color: var(--industrial-muted); }
 .footer-contact p { margin-bottom: 13px; }
 .footer-contact .industrial-button-link { color: var(--on-industrial); border-color: var(--industrial-line); width: auto; gap: 25px; margin-top: 14px; }
+.footer-contact .industrial-button-link:hover { color: var(--primary-on-dark); }
+.footer-contact .industrial-button-link svg { color: var(--primary-on-dark); }
 .footer-bottom { border-top: 1px solid var(--industrial-line); padding-block: 22px; display: flex; justify-content: space-between; gap: 20px; color: var(--industrial-muted); font-size: 9px; }
 .contact-dialog { padding: 32px; background: var(--background); border-radius: 4px; gap: 24px; }
 .contact-dialog h2 { font-family: var(--font-display); font-size: 32px; margin-block: 14px; }
