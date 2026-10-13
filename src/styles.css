@@ -87,10 +87,10 @@
 .industrial-button-link:hover { color: var(--primary); }
 .industrial-button-link svg { color: var(--primary); }
 .mobile-menu-toggle { display: none; }
-.hero { position: relative; min-height: 640px; overflow: hidden; color: var(--on-industrial); background: var(--industrial); }
+.hero { position: relative; min-height: 600px; overflow: hidden; color: var(--on-industrial); background: var(--industrial); }
 .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 55%; }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--photo-shade) 0%, color-mix(in oklch, var(--photo-shade) 82%, transparent) 26%, color-mix(in oklch, var(--photo-shade) 40%, transparent) 50%, var(--photo-clear) 76%); }
-.hero-inner { position: relative; z-index: 1; padding-block: 78px 72px; }
+.hero-inner { position: relative; z-index: 1; padding-block: 78px 58px; }
 .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 2px; color: var(--primary); display: flex; align-items: center; gap: 12px; line-height: 1.6; }
 .eyebrow::before { content: ''; width: 25px; height: 2px; background: var(--primary); flex-shrink: 0; }
 .hero .eyebrow, .differentials .eyebrow, .final-cta .eyebrow { color: var(--primary-on-dark); }
@@ -183,19 +183,19 @@
   .mobile-nav > a { color:var(--on-industrial); font-size:14px; }
   .hero { min-height: 600px; }
   .hero-photo { object-position: 61% center; }
-  .hero::after { background: linear-gradient(90deg, var(--photo-shade) 0%, color-mix(in oklch, var(--photo-shade) 80%, transparent) 52%, color-mix(in oklch, var(--photo-shade) 45%, transparent) 100%); }
+  .hero::after { background: linear-gradient(180deg, color-mix(in oklch, var(--photo-shade) 45%, transparent) 0%, color-mix(in oklch, var(--photo-shade) 88%, transparent) 38%, var(--photo-shade) 100%); }
   .hero-inner { padding-top: 49px; padding-bottom: 51px; }
   .hero .eyebrow { font-size: 8px; letter-spacing:1.2px; }
   .hero h1 { font-size: 40px; max-width: 340px; margin-top: 23px; margin-bottom: 23px; line-height:1.06; }
   .hero h1 br { display: none; }
   .hero-description { font-size: 12px; line-height: 1.9; max-width:320px; }
-  .hero-actions { gap: 10px; margin-top: 26px; }
-  .hero-actions .industrial-button, .hero-actions .industrial-button-outline { padding-inline:14px; font-size:9px; height:46px; }
+  .hero-actions { gap: 10px; margin-top: 26px; flex-direction: column; align-items: stretch; }
+  .hero-actions .industrial-button, .hero-actions .industrial-button-outline { padding-inline:14px; font-size:10px; height:46px; width:100%; justify-content:center; }
   .photo-caption { bottom: 10px; right:20px; font-size:8px; }
-  .specialties-inner { padding-block: 19px; gap: 10px; }
-  .specialty { gap:7px; font-size:9px; }
+  .specialties-inner { padding-block: 19px; gap: 12px 18px; flex-wrap: wrap; }
+  .specialty { gap:7px; font-size:10px; }
   .specialty svg { width:15px; height:15px; }
-  .specialty + .specialty { padding-left:10px; }
+  .specialty + .specialty { padding-left:0; border-left:none; }
   .section { padding-block: 58px; }
   .section-heading { display:block; margin-bottom:29px; }
   .section h2 { font-size:36px; }
