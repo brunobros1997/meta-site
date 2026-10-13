@@ -172,7 +172,7 @@
   .product-description { min-height: 93px; }
 }
 /* ---------- Floating WhatsApp ---------- */
-.wa-float { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); cursor: pointer; text-decoration: none; transition: background .2s, transform .2s; }
+.wa-float { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); cursor: pointer; text-decoration: none; transition: background .2s, transform .2s; box-shadow: 0 8px 20px -8px color-mix(in oklch, var(--industrial) 60%, transparent); }
 .wa-float:hover, .wa-float:focus-visible { background: color-mix(in oklch, var(--primary) 86%, var(--on-industrial)); transform: translateY(-2px); }
 @media(min-width:768px) { .cta-aside { padding-right: 82px; } }
 
