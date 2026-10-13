@@ -138,5 +138,6 @@ function Index() {
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Otimiza Porta Pallet. Todos os direitos reservados.</span><span>{siteConfig.cnpj ? `CNPJ ${siteConfig.cnpj}` : "Estruturas de armazenagem. Organização para sua operação."}</span></div>
       </div>
     </footer>
+    <WhatsAppFloat />
   </>;
 }
