@@ -41,7 +41,7 @@
   --foreground: oklch(0.22 0.004 255);
   --primary: oklch(0.569 0.198 33);
   --primary-foreground: oklch(0.99 0 0);
-  --primary-on-dark: oklch(0.62 0.19 33);
+  --primary-on-dark: oklch(0.66 0.18 33);
   --secondary: oklch(0.955 0.002 255);
   --muted: oklch(0.955 0.002 255);
   --muted-foreground: oklch(0.49 0.005 255);
