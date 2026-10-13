@@ -171,6 +171,13 @@
   .cta-inner { gap: 45px; }
   .product-description { min-height: 93px; }
 }
+/* ---------- Floating WhatsApp ---------- */
+.wa-float { position: fixed; right: 26px; bottom: 26px; z-index: 40; display: inline-flex; align-items: center; gap: 0; height: 54px; padding: 0 15px; border: 0; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); cursor: pointer; text-decoration: none; transition: gap .24s, padding .24s, background .2s; }
+.wa-float svg { flex: 0 0 auto; }
+.wa-float span { font-size: 10px; font-weight: 800; letter-spacing: .8px; white-space: nowrap; max-width: 0; opacity: 0; overflow: hidden; transition: max-width .24s, opacity .2s; }
+.wa-float:hover, .wa-float:focus-visible { gap: 10px; padding-right: 20px; background: color-mix(in oklch, var(--primary) 86%, var(--on-industrial)); }
+.wa-float:hover span, .wa-float:focus-visible span { max-width: 180px; opacity: 1; }
+
 @media(max-width:767px) {
   html { scroll-padding-top: 20px; }
   .container { width: calc(100% - 40px); }
@@ -192,6 +199,8 @@
   .hero-actions { gap: 10px; margin-top: 24px; flex-direction: column; align-items: stretch; }
   .hero-actions .industrial-button, .hero-actions .industrial-button-outline { padding-inline:14px; font-size:10px; height:46px; width:100%; justify-content:center; }
   .photo-caption { position: static; display: block; background: transparent; color: var(--industrial-muted); font-size: 8px; padding: 0; margin-top: 10px; order: 1; }
+  .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); height: 48px; padding: 0 13px; }
+  .wa-float svg { width: 21px; height: 21px; }
   .specialties-inner { padding-block: 18px; gap: 12px; flex-direction: column; align-items: flex-start; }
   .specialty { gap:7px; font-size:10px; }
   .specialty svg { width:15px; height:15px; }
