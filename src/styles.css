@@ -102,16 +102,16 @@
 .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 29px; }
 .photo-caption { position: absolute; bottom: 15px; left: 28px; z-index: 2; font-size: 9px; color: var(--on-industrial); background: var(--photo-shade); padding: 4px 8px; }
 .specialties { background: var(--industrial); color: var(--on-industrial); border-top: 1px solid var(--industrial-line); }
-.specialties-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 25px; }
-.specialty { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; }
-.specialty svg { width: 20px; height: 20px; color: var(--primary-on-dark); stroke-width: 1.5; }
-.specialty + .specialty { border-left: 1px solid var(--industrial-line); padding-left: 50px; }
-.specialties-note { color: color-mix(in oklch, var(--industrial-muted) 72%, var(--on-industrial)); font-size: 11px; }
+.specialties-inner { display: flex; align-items: center; justify-content: space-between; gap: 26px; padding-block: 25px; }
+.specialty { display: flex; align-items: center; gap: 11px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.specialty svg { width: 18px; height: 18px; color: var(--primary-on-dark); stroke-width: 1.5; }
+.specialty + .specialty { border-left: 1px solid var(--industrial-line); padding-left: 26px; }
+.specialties-note { color: color-mix(in oklch, var(--industrial-muted) 72%, var(--on-industrial)); font-size: 10px; white-space: nowrap; }
 .section { padding-block: 89px; }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 45px; margin-bottom: 39px; }
 .section h2, .final-cta h2 { font-family: var(--font-display); font-size: 43px; font-weight: 600; line-height: 1.12; text-transform: uppercase; margin-top: 13px; }
 .section-heading > p { max-width: 340px; font-size: 12px; line-height: 1.9; color: var(--muted-foreground); padding-bottom: 3px; }
-.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 27px; }
+.product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 30px; }
 .product-image { width: 100%; aspect-ratio: 1.47; object-fit: cover; display: block; border-radius: 3px; transition: transform .4s; }
 .product-media { overflow: hidden; border-radius: 3px; background: var(--secondary); }
 .product:hover .product-image { transform: scale(1.025); }
@@ -171,6 +171,11 @@
   .cta-inner { gap: 45px; }
   .product-description { min-height: 93px; }
 }
+/* ---------- Clientes atendidos ---------- */
+.clients-section { background: var(--secondary); }
+.clients-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); list-style: none; margin: 46px 0 0; padding: 0; }
+.clients-grid li { background: var(--card); padding: 26px 20px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--foreground); }
+
 /* ---------- Floating WhatsApp ---------- */
 .wa-float { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); cursor: pointer; text-decoration: none; transition: background .2s, transform .2s; box-shadow: 0 8px 20px -8px color-mix(in oklch, var(--industrial) 60%, transparent); }
 .wa-float:hover, .wa-float:focus-visible { background: color-mix(in oklch, var(--primary) 86%, var(--on-industrial)); transform: translateY(-2px); }
@@ -196,7 +201,7 @@
   .hero-description { font-size: 12px; line-height: 1.85; max-width: 330px; }
   .hero-actions { gap: 10px; margin-top: 24px; flex-direction: column; align-items: stretch; }
   .hero-actions .industrial-button, .hero-actions .industrial-button-outline { padding-inline:14px; font-size:10px; height:46px; width: calc(100% - 62px); justify-content:center; }
-  .product-card .industrial-button { width: calc(100% - 62px); }
+  .product .industrial-button-link { width: calc(100% - 62px); }
   .photo-caption { position: static; display: block; background: transparent; color: var(--industrial-muted); font-size: 8px; padding: 0; margin-top: 10px; order: 1; }
   .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 48px; height: 48px; }
   .wa-float svg { width: 21px; height: 21px; }
