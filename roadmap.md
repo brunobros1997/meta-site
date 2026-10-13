@@ -3,6 +3,12 @@
 - [x] Prepare centralized contact configuration and honest unavailable-contact state.
 - [x] Verify navigation, quotation controls, images, metadata and mobile presentation.
 - [x] Place the user's official logo in header, footer and favicon.
+- [x] Botão flutuante de WhatsApp fixo em todas as telas.
+- [x] Produtos: incluir Mezanino; trocar "Projetos de Armazenagem" por "Soluções de Armazenagem" com ênfase em projetos.
+- [ ] Seção de clientes já atendidos (estrutura pronta; aguarda a relação real de nomes do Bruno).
+- [x] Hero: frase de abertura menor para não tampar a foto, mantendo o botão de orçamento evidente.
+- [x] Hero: dar mais destaque à foto e tornar evidente o que a Otimiza vende já na abertura, mantendo sofisticação.
+- [x] Manter o tom de laranja da logo no restante do site.
 - [ ] Exportar código e orientar hospedagem/edição na Hostinger (usuário prefere levar o layout para lá, em vez de domínio no Lovable).
 - [ ] Substituir fotos ilustrativas pelas fotografias reais (aguardando envio).
 - [ ] Configurar o número comercial do WhatsApp (aguardando o número).
