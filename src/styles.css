@@ -215,6 +215,7 @@
   .section-heading > p { margin-top:18px; max-width:100%; }
   .eyebrow { font-size:9px; letter-spacing:1.4px; }
   .product-grid { grid-template-columns:1fr; gap:34px; }
+  .clients-grid { grid-template-columns:1fr 1fr; }
   .product-image { aspect-ratio:1.5; }
   .product-description { min-height:0; margin-block:12px 17px; }
   .product-title { margin-top:18px; }
