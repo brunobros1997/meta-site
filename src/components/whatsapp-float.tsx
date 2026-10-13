@@ -7,10 +7,7 @@ const WHATSAPP_GLYPH = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099
 export function WhatsAppFloat() {
   const [open, setOpen] = useState(false);
   const url = getWhatsAppUrl();
-  const content = <>
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={WHATSAPP_GLYPH} /></svg>
-    <span>SOLICITAR ORÇAMENTO</span>
-  </>;
+  const content = <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={WHATSAPP_GLYPH} /></svg>;
   return <>
     {url
       ? <a className="wa-float" href={url} target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento pelo WhatsApp">{content}</a>
