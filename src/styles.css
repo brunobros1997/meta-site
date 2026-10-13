@@ -195,7 +195,8 @@
   .hero h1 br { display: none; }
   .hero-description { font-size: 12px; line-height: 1.85; max-width: 330px; }
   .hero-actions { gap: 10px; margin-top: 24px; flex-direction: column; align-items: stretch; }
-  .hero-actions .industrial-button, .hero-actions .industrial-button-outline { padding-inline:14px; font-size:10px; height:46px; width:100%; justify-content:center; }
+  .hero-actions .industrial-button, .hero-actions .industrial-button-outline { padding-inline:14px; font-size:10px; height:46px; width: calc(100% - 62px); justify-content:center; }
+  .product-card .industrial-button { width: calc(100% - 62px); }
   .photo-caption { position: static; display: block; background: transparent; color: var(--industrial-muted); font-size: 8px; padding: 0; margin-top: 10px; order: 1; }
   .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 48px; height: 48px; }
   .wa-float svg { width: 21px; height: 21px; }
@@ -227,7 +228,7 @@
   .final-cta { padding-block:49px; }
   .cta-inner { grid-template-columns:1fr; gap:25px; }
   .final-cta h2 { font-size:38px; margin-top:13px; }
-  .cta-aside .industrial-button { font-size:9px; padding-inline:15px; }
+  .cta-aside .industrial-button { font-size:9px; padding-inline:15px; width: calc(100% - 62px); max-width: none; }
   .footer-main { grid-template-columns:1fr 1fr; gap:35px 20px; }
   .footer-brand { grid-column:1/-1; }
   .footer-bottom { flex-direction:column; gap:9px; line-height:1.8; }
