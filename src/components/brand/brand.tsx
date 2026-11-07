@@ -14,7 +14,7 @@ export function Brand() {
   return (
     <a href="#inicio" className="brand" aria-label={`${siteConfig.name} — início`}>
       {logoUrl ? (
-        <img src={logoUrl} alt={siteConfig.name} className="brand-logo" width="428" height="132" />
+        <img src={logoUrl} alt={siteConfig.name} className="brand-logo" width="324" height="98" />
       ) : (
         <>
           <img src="/favicon.png" alt="" className="brand-mark" width="32" height="32" />
