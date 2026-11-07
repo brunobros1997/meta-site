@@ -1,0 +1,19 @@
+# Dependências e build
+node_modules
+dist
+.output
+.tanstack
+.nitro
+*.local
+.env
+.env.*
+
+# Logs
+*.log
+
+# Editor e sistema
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?

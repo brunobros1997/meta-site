@@ -1,0 +1,57 @@
+/* Fontes da marca (servidas localmente via Fontsource) */
+@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+
+/* Cores, raios e fontes do tema. Altere aqui para mudar a identidade visual do site inteiro. */
+@theme inline {
+  --font-sans: "Manrope Variable", "Manrope", Arial, sans-serif;
+  --font-display: "Barlow Condensed", Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-on-dark: var(--primary-on-dark);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-industrial: var(--industrial);
+  --color-on-industrial: var(--on-industrial);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+}
+:root {
+  --background: oklch(0.989 0 0);
+  --foreground: oklch(0.22 0.004 255);
+  --primary: oklch(0.569 0.198 33);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-on-dark: oklch(0.64 0.2 33);
+  --secondary: oklch(0.955 0.002 255);
+  --muted: oklch(0.955 0.002 255);
+  --muted-foreground: oklch(0.49 0.005 255);
+  --card: oklch(1 0 0);
+  --border: oklch(0.88 0.003 255);
+  --destructive: oklch(0.58 0.21 28);
+  --industrial: oklch(0.205 0.004 255);
+  --industrial-deep: oklch(0.165 0.003 255);
+  --on-industrial: oklch(0.99 0 0);
+  --industrial-muted: oklch(0.76 0.003 255);
+  --industrial-line: oklch(1 0 0 / 0.15);
+  --photo-shade: oklch(0.12 0.003 255 / 0.8);
+  --photo-clear: oklch(0.12 0.003 255 / 0);
+  --radius: 4px;
+}

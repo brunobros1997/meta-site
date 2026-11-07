@@ -1,0 +1,35 @@
+name: Deploy Hostinger
+
+# Publica o site estático (dist/client) na Hostinger via FTP a cada push na main.
+# Só roda depois de configurar no GitHub (Settings > Secrets and variables > Actions):
+#   Variables: HOSTINGER_DEPLOY = true
+#              FTP_SERVER_DIR   = public_html/   (opcional, padrão public_html/)
+#   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (dados da conta FTP no hPanel)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.HOSTINGER_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run build
+      - name: Enviar para a Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/client/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
