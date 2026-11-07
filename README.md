@@ -123,7 +123,8 @@ endereço absoluto (`canonical`, `og:url`, `og:image`).
 ## Qualidade
 
 A CI (`.github/workflows/ci.yml`) roda tipos, lint, testes e build em todo push e pull request.
-Antes de abrir um PR, rode `bun run check`.
+Antes de abrir um PR, rode `bun run check`. As regras de branch, commit e pull request estão no
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Histórico
 
