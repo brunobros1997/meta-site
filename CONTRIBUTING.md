@@ -39,9 +39,9 @@ Mensagem curta, em português, com o tipo na frente e o verbo no presente:
 ## Pull requests
 
 - **Base:** `main`.
-- **Título:** no mesmo formato do commit, `tipo: o que muda`, ex.: `feat: seção de depoimentos dos
-clientes`. Ele vira a mensagem do commit na `main` e a linha do histórico de versões, então
-  escreva pensando em quem vai ler depois.
+- **Título:** no mesmo formato do commit, `tipo: o que muda`. Exemplo:
+  `feat: seção de depoimentos dos clientes`. Ele vira a mensagem do commit na `main` e a linha do
+  histórico de versões, então escreva pensando em quem vai ler depois.
 - **Descrição:** siga o modelo que o GitHub abre (`.github/pull_request_template.md`): o que mudou,
   por quê, como conferir e `Closes #N` quando houver issue, para ela fechar no merge. Se muda algo
   visível, coloque um print antes/depois.
