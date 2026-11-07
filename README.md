@@ -21,6 +21,22 @@ hospedagem compartilhada da Hostinger. Não há backend, banco de dados nem vari
 
 ## Começando
 
+### Sem instalar nada na máquina (Dev Container)
+
+O repositório tem uma configuração em `.devcontainer/` que roda o projeto dentro de um container
+com Node e Bun prontos:
+
+- **No navegador:** no GitHub, clique em **Code → Codespaces → Create codespace on main**.
+- **No VS Code local:** com o Docker rodando e a extensão _Dev Containers_, abra a pasta e
+  escolha **Reopen in Container**.
+
+Quando o container terminar de preparar, rode `bun run dev` no terminal. O VS Code redireciona a
+porta 5173 e abre o site.
+
+### Na própria máquina
+
+Instale o [Bun](https://bun.sh) e rode:
+
 ```sh
 bun install
 bun run dev        # http://localhost:5173
