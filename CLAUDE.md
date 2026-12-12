@@ -84,7 +84,8 @@ provisórias. Com o domínio definido, preencha `url` para gerar `canonical`, `o
   da Hostinger. `public/.htaccess` força HTTPS e configura cache.
 - `.github/workflows/deploy.yml` faz o deploy por FTP a cada push na `main`, mas está **desligado**
   até alguém configurar a variável `HOSTINGER_DEPLOY=true` e os secrets `FTP_SERVER`,
-  `FTP_USERNAME` e `FTP_PASSWORD`. Até lá o deploy é manual.
+  `FTP_USERNAME` e `FTP_PASSWORD`. Só o Bruno (dono do repositório) pode configurá-los. Até lá o
+  deploy é manual.
 - `.github/workflows/ci.yml` roda typecheck, lint, testes e build em todo push e pull request.
 
 ## Fluxo de trabalho
@@ -101,6 +102,8 @@ As regras completas estão no [CONTRIBUTING.md](CONTRIBUTING.md). O essencial:
 
 ## Histórico
 
-O site começou no Lovable, no repositório `antonioinaciodev/otimiza-solutions-hub`, que ficou só
-como backup. Este repositório não tem nenhuma dependência do Lovable; não traga de volta pacotes
-`@lovable.dev`, `.lovable/` nem URLs `/__l5e/`.
+O site começou no Lovable, no repositório `antonioinaciodev/otimiza-solutions-hub` (já apagado; a
+versão antiga está na tag `v0-lovable`). Foi refeito em `antonioinaciodev/otimiza-site` e, em
+dezembro de 2026, mudou com todo o histórico para `brunobros1997/meta-site`, o repositório atual, do
+Bruno (dono); o Antonio é colaborador. Este repositório não tem nenhuma dependência do Lovable; não
+traga de volta pacotes `@lovable.dev`, `.lovable/` nem URLs `/__l5e/`.
