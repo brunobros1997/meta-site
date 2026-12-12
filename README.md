@@ -108,7 +108,8 @@ dessa pasta para `public_html` do domínio.
 ### Automático (GitHub Actions)
 
 O workflow `.github/workflows/deploy.yml` faz o build e envia por FTP a cada push na `main`. Para
-ativar, em **Settings → Secrets and variables → Actions** do repositório:
+ativar, em **Settings → Secrets and variables → Actions** do repositório (só o dono, o Bruno, tem
+acesso a essa tela):
 
 - **Secrets:** `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (dados de uma conta FTP do hPanel)
 - **Variables:** `HOSTINGER_DEPLOY` = `true` e, se necessário, `FTP_SERVER_DIR` (padrão
@@ -128,6 +129,7 @@ Antes de abrir um PR, rode `bun run check`. As regras de branch, commit e pull r
 
 ## Histórico
 
-O projeto começou no Lovable, no repositório
-[otimiza-solutions-hub](https://github.com/antonioinaciodev/otimiza-solutions-hub), que fica como
-backup. Este repositório é a versão independente, sem nenhuma dependência do Lovable.
+O projeto começou no Lovable, no repositório `antonioinaciodev/otimiza-solutions-hub` (já
+apagado). A versão do Lovable está guardada na tag `v0-lovable`. Depois o código foi refeito sem
+nenhuma dependência do Lovable em `antonioinaciodev/otimiza-site` e, em dezembro de 2026, mudou para
+este repositório, `brunobros1997/meta-site`, com todo o histórico de commits.
