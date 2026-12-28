@@ -1,0 +1,70 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { QuoteForm } from "@/components/contact/quote-form";
+import { OrderBuilder } from "@/components/interactive/order-builder";
+import { RackSimulator } from "@/components/interactive/rack-simulator";
+import { PageLayout } from "@/components/layout/page-layout";
+import { Heading, ItemList, Section } from "@/components/layout/section";
+import { Architect } from "@/components/sections/architect";
+import { Faq } from "@/components/sections/faq";
+import { Gallery } from "@/components/sections/gallery";
+import { Hero } from "@/components/sections/hero";
+import { Mezzanine } from "@/components/sections/mezzanine";
+import { Parts } from "@/components/sections/parts";
+import { applications, benefits, gallery, questions, seo } from "@/content/porta-pallet";
+import { pageHead } from "@/lib/seo";
+
+export const Route = createFileRoute("/porta-pallet")({
+  head: () => pageHead({ ...seo, path: "/porta-pallet/" }),
+  component: PortaPalletPage,
+});
+
+function PortaPalletPage() {
+  return (
+    <PageLayout product="Porta Pallet">
+      <Hero
+        eyebrow="PORTA PALLET"
+        title={
+          <>
+            Antes de alugar outro galpão, <span>use a altura do seu.</span>
+          </>
+        }
+        text="O porta pallet guarda sua carga em níveis, com acesso direto a cada palete. Cabe mais no mesmo piso, e o corredor volta a ser corredor."
+        cta="Quero saber quanto cabe"
+        product="Porta Pallet"
+        photo="porta-pallet-galpao-alto"
+      />
+      <RackSimulator />
+      <Section tone="dark">
+        <div className="lado">
+          <Heading eyebrow="NA PRÁTICA" title="O que melhora na rotina" />
+          <ItemList items={benefits} />
+        </div>
+      </Section>
+      <Section>
+        <Heading title="Onde se aplica" />
+        <ItemList items={applications} columns />
+      </Section>
+      <Parts photo="porta-pallet-montantes" alt="Montantes e longarinas de um porta pallet">
+        <li>
+          <b>Montantes</b> são os quadros verticais, com colunas e travamentos.
+        </li>
+        <li>
+          <b>Longarinas</b> são as vigas que apoiam os paletes em cada nível.
+        </li>
+        <li>
+          <b>Sapatas</b> apoiam e fixam os montantes no piso.
+        </li>
+      </Parts>
+      <Architect />
+      <Mezzanine />
+      <Gallery title="Do pneu à caixa, cada carga no seu nível" items={gallery} />
+      <OrderBuilder />
+      <Faq items={questions} />
+      <QuoteForm
+        title="Peça o orçamento do seu porta pallet"
+        text="Três campos bastam para começar. As medidas podem vir depois, na conversa."
+      />
+    </PageLayout>
+  );
+}

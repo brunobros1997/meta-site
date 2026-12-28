@@ -1,48 +1,44 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
-import { Brand } from "@/components/brand/brand";
+import logo from "@/assets/brand/logo-cabecalho.svg";
 import { QuoteButton } from "@/components/contact/quote-button";
-import { Button } from "@/components/ui/button";
-import { navLinks } from "@/content/home";
+import { siteConfig } from "@/config/site";
+import { navLinks } from "@/content/navigation";
 
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
+  const [open, setOpen] = useState(false);
   return (
-    <header className="site-header" id="inicio">
-      <div className="container header-inner">
-        <Brand />
-        <nav className="desktop-nav" aria-label="Navegação principal">
+    <header className="top">
+      <div className="wrap">
+        <Link className="logo" to="/">
+          <img src={logo} alt={siteConfig.name} width="88" height="44" />
+        </Link>
+        <nav id="menu" className={open ? "main-nav open" : "main-nav"} aria-label="Principal">
           {navLinks.map((link) => (
-            <a href={link.href} key={link.href}>
+            <Link
+              key={link.to}
+              to={link.to}
+              activeOptions={{ exact: link.to === "/" }}
+              onClick={() => setOpen(false)}
+            >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <QuoteButton />
         </nav>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="mobile-menu-toggle"
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
-          onClick={() => setMenuOpen(!menuOpen)}
+        <QuoteButton className="btn orc">Orçamento</QuoteButton>
+        <button
+          type="button"
+          className="menu-btn"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen(!open)}
         >
-          {menuOpen ? <X /> : <Menu />}
-        </Button>
+          <i />
+          <i />
+        </button>
       </div>
-      {menuOpen && (
-        <nav id="mobile-nav" className="mobile-nav" aria-label="Navegação móvel">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
-              {link.label}
-            </a>
-          ))}
-          <QuoteButton />
-        </nav>
-      )}
     </header>
   );
 }

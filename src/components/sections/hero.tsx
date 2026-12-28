@@ -1,42 +1,68 @@
-import { ArrowDown } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { QuoteButton } from "@/components/contact/quote-button";
-import { Button } from "@/components/ui/button";
-import { hero } from "@/content/home";
+import { WhatsAppLink } from "@/components/contact/whatsapp-link";
+import { Arrow } from "@/components/layout/section";
+import { getPhoto, type PhotoName } from "@/content/images";
 
-export function Hero() {
+type Props = {
+  eyebrow: string;
+  title: ReactNode;
+  text: string;
+  cta: string;
+  product: string;
+  photo: PhotoName;
+  /** Recorte próprio para o celular. */
+  mobilePhoto?: PhotoName;
+  /** Foto larga, que ocupa a faixa inteira no computador. */
+  wide?: boolean;
+  position?: string;
+  /** Mostra o aviso "Imagem ilustrativa". */
+  illustrative?: boolean;
+};
+
+/** Abertura das páginas: foto, promessa e botões de orçamento e WhatsApp. */
+export function Hero(props: Props) {
+  const photo = getPhoto(props.photo);
+  const mobile = props.mobilePhoto && getPhoto(props.mobilePhoto);
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <img
-        className="hero-photo"
-        src={hero.image.src}
-        alt={hero.image.alt}
-        width={hero.image.width}
-        height={hero.image.height}
-        fetchPriority="high"
-      />
-      <div className="container hero-inner">
-        <p className="eyebrow">{hero.eyebrow}</p>
-        <h1 id="hero-title">
-          Estruturas de armazenagem
-          <br /> para uma operação
-          <br /> <span>mais eficiente.</span>
-        </h1>
-        <p className="hero-description">
-          <strong>Porta pallets, mini porta pallets, mezaninos e soluções de armazenagem</strong>{" "}
-          desenvolvidos para aproveitar melhor seu espaço e organizar sua operação.
-        </p>
-        <div className="hero-actions">
-          <QuoteButton />
-          <Button asChild variant="industrialOutline">
-            <a href="#solucoes">
-              CONHECER SOLUÇÕES
-              <ArrowDown aria-hidden="true" />
-            </a>
-          </Button>
+    <section className="hero">
+      <picture>
+        {mobile && (
+          <source
+            media="(max-width: 959px)"
+            srcSet={mobile.srcSet}
+            sizes="100vw"
+            width={mobile.width}
+            height={mobile.height}
+          />
+        )}
+        <img
+          className={props.wide ? "bg bg-wide" : "bg"}
+          src={photo.src}
+          srcSet={photo.srcSet || undefined}
+          sizes={props.wide ? "100vw" : "(min-width: 960px) 62vw, 100vw"}
+          width={photo.width}
+          height={photo.height}
+          alt=""
+          fetchPriority="high"
+          style={{ objectPosition: props.position }}
+        />
+      </picture>
+      <div className="wrap">
+        <div className="copy">
+          <p className="eyebrow">{props.eyebrow}</p>
+          <h1>{props.title}</h1>
+          <p className="lead">{props.text}</p>
+          <div className="actions">
+            <QuoteButton product={props.product}>
+              {props.cta} <Arrow />
+            </QuoteButton>
+            <WhatsAppLink product={props.product}>Chamar no WhatsApp</WhatsAppLink>
+          </div>
         </div>
       </div>
-      <span className="photo-caption">Imagem ilustrativa</span>
+      {props.illustrative && <small className="cap">Imagem ilustrativa</small>}
     </section>
   );
 }

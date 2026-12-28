@@ -4,9 +4,10 @@ Contexto para as sessões do Claude Code neste repositório (usadas pelo Antonio
 
 ## O projeto
 
-Landing page da **Otimiza Porta Pallet**, empresa de soluções de armazenagem: porta pallets, mini
-porta pallets, mezaninos e projetos. O único objetivo do site é gerar pedidos de orçamento pelo
-WhatsApp. Não há backend, banco de dados, formulário nem variáveis de ambiente.
+Site da **Meta Porta Pallet** (antes Otimiza Porta Pallet), empresa de soluções de armazenagem: porta
+pallets, mini porta pallets, mezaninos e projetos. O objetivo do site é gerar pedidos de orçamento
+pelo WhatsApp. Não há backend, banco de dados nem variáveis de ambiente: o formulário só monta a
+mensagem e abre o WhatsApp.
 
 Escreva tudo em **português do Brasil**: textos do site, commits, pull requests, comentários e
 documentação.
@@ -16,7 +17,8 @@ documentação.
 - React 19 + TypeScript
 - TanStack Start (TanStack Router) em modo pré-renderizado, com Vite. O build gera HTML estático.
 - Tailwind CSS 4 + CSS próprio em `src/styles`
-- Componentes base no padrão shadcn/ui (Radix): só `Button` e `Dialog`, em `src/components/ui`
+- Componente base no padrão shadcn/ui (Radix): só `Dialog`, em `src/components/ui`
+- Blog em Markdown (`src/content/blog`), convertido com `marked`
 - Ícones `lucide-react`; fontes Manrope e Barlow Condensed via Fontsource
 - Testes com Vitest + Testing Library (jsdom)
 - Gerenciador de pacotes: **Bun**. Use sempre `bun`, nunca `npm install` (o lockfile é o
@@ -41,47 +43,50 @@ Rode `bun run check` antes de commitar.
 
 ## Onde fica cada coisa
 
-| O quê                                                     | Onde                        |
-| --------------------------------------------------------- | --------------------------- |
-| Dados da empresa (WhatsApp, telefone, e-mail, CNPJ, URL)  | `src/config/site.ts`        |
-| Textos, listas e imagens da página inicial                | `src/content/home.ts`       |
-| Seções da página, uma por arquivo                         | `src/components/sections`   |
-| Ordem das seções e SEO da página inicial                  | `src/routes/index.tsx`      |
-| HTML base, metatags globais, 404 e erro                   | `src/routes/__root.tsx`     |
-| Cabeçalho, rodapé, página de status                       | `src/components/layout`     |
-| Botão de orçamento, botão flutuante, aviso sem WhatsApp   | `src/components/contact`    |
-| Logo oficial                                              | `src/assets/brand/logo.svg` |
-| Fotos                                                     | `src/assets/images`         |
-| Cores, fontes e raios do tema                             | `src/styles/tokens.css`     |
-| Link do WhatsApp, URLs de SEO, `cn`                       | `src/lib`                   |
-| Testes                                                    | `src/test`                  |
-| Arquivos copiados como estão (favicon, robots, .htaccess) | `public`                    |
+| O quê                                                      | Onde                         |
+| ---------------------------------------------------------- | ---------------------------- |
+| Dados da empresa, domínio, parceiros e códigos de anúncios | `src/config/site.ts`         |
+| Textos de cada página, segmentos e menu                    | `src/content`                |
+| Artigos do blog (como publicar: README)                    | `src/content/blog`           |
+| Lista de fotos e medidas                                   | `src/content/images.ts`      |
+| Páginas e SEO de cada uma                                  | `src/routes`                 |
+| Cabeçalho, rodapé, seção, foto, aviso de cookies           | `src/components/layout`      |
+| Seções das páginas                                         | `src/components/sections`    |
+| Simuladores e pedidos rápidos                              | `src/components/interactive` |
+| Formulário, botão de orçamento, link do WhatsApp           | `src/components/contact`     |
+| Logo (rodapé) e versão para o cabeçalho                    | `src/assets/brand`           |
+| Cores, fontes e raios do tema                              | `src/styles/tokens.css`      |
+| WhatsApp, SEO, rastreamento, blog                          | `src/lib`                    |
+| Testes                                                     | `src/test`                   |
+| Copiados como estão (.htaccess, 404, robots, favicon)      | `public`                     |
 
 `src/routeTree.gen.ts` é gerado pelo TanStack Router: não edite à mão.
 
 Convenções:
 
-- Texto novo vai em `src/content/home.ts`, não direto no componente (exceto o título da seção, que
-  fica no componente com `SectionHeading`).
-- Seção nova: crie `src/components/sections/<nome>.tsx`, dados em `src/content/home.ts` e adicione
-  em `src/routes/index.tsx`.
-- Página nova: arquivo em `src/routes` (ex.: `sobre.tsx` vira `/sobre`). Ela só é pré-renderizada
-  se houver um link para ela no site.
+- Listas e perguntas ficam em `src/content/<página>.ts`; títulos e chamadas, na página ou na seção.
+- Links internos sempre com barra no final (`/porta-pallet/`), como o servidor entrega.
+- Página nova: arquivo em `src/routes` e item em `src/content/navigation.ts`. Ela só é
+  pré-renderizada se houver um link para ela no site.
+- Primeiro o celular: confira em 360 px antes do computador.
 - Imports com o alias `@/` (aponta para `src`).
 - Prettier: 100 colunas, aspas duplas, ponto e vírgula, vírgula no fim.
 
 ## Dados que ainda faltam
 
-O Bruno ainda não passou: **WhatsApp, telefone, e-mail, CNPJ, domínio, fotos reais e lista de
-clientes**. Nunca invente esses dados nem coloque exemplos que pareçam reais. Campo vazio em
-`src/config/site.ts` fica oculto no site; enquanto `whatsappNumber` estiver vazio, os botões de
-orçamento abrem o aviso "WhatsApp em breve". As fotos atuais em `src/assets/images` são
-provisórias. Com o domínio definido, preencha `url` para gerar `canonical`, `og:url` e `og:image`.
+O Bruno ainda não passou: **CNPJ, cidade e região, ficha técnica (capacidades e medidas), parceiros,
+códigos de anúncios e foto real de mezanino**. Nunca invente esses dados nem coloque exemplos que
+pareçam reais. Campo vazio em `src/config/site.ts` fica oculto. O WhatsApp atual é provisório.
+
+As fotos de porta pallet e mini são de obras do Bruno, com uso autorizado (informado por ele em
+27/12/2026). As imagens da abertura do início, do mezanino e de projetos são ilustrativas e devem
+manter esse aviso.
 
 ## Deploy
 
 - `bun run build` gera `dist/client`, que é enviado para `public_html` da hospedagem compartilhada
-  da Hostinger. `public/.htaccess` força HTTPS e configura cache.
+  da Hostinger. O sistema de orçamentos fica em `app.metaportapallet.com.br`: não apague a pasta dele
+  nem crie regras no `public/.htaccess` que possam afetá-la.
 - `.github/workflows/deploy.yml` faz o deploy por FTP a cada push na `main`, mas está **desligado**
   até alguém configurar a variável `HOSTINGER_DEPLOY=true` e os secrets `FTP_SERVER`,
   `FTP_USERNAME` e `FTP_PASSWORD`. Até lá o deploy é manual.

@@ -14,6 +14,7 @@ import {
   primaryActionClass,
   secondaryActionClass,
 } from "@/components/layout/status-page";
+import { Tracking } from "@/components/layout/tracking";
 import { siteConfig } from "@/config/site";
 import appCss from "@/styles/index.css?url";
 
@@ -34,10 +35,19 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootShell,
-  component: Outlet,
+  component: Root,
   notFoundComponent: NotFound,
   errorComponent: RouteError,
 });
+
+function Root() {
+  return (
+    <>
+      <Outlet />
+      <Tracking />
+    </>
+  );
+}
 
 function RootShell({ children }: { children: ReactNode }) {
   return (

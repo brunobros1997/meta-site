@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MiniPortaPalletRouteImport } from './routes/mini-porta-pallet'
+import { Route as PortaPalletRouteImport } from './routes/porta-pallet'
+import { Route as ProjetosRouteImport } from './routes/projetos'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MiniPortaPalletRoute = MiniPortaPalletRouteImport.update({
+  id: '/mini-porta-pallet',
+  path: '/mini-porta-pallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortaPalletRoute = PortaPalletRouteImport.update({
+  id: '/porta-pallet',
+  path: '/porta-pallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosRoute = ProjetosRouteImport.update({
+  id: '/projetos',
+  path: '/projetos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/mini-porta-pallet': typeof MiniPortaPalletRoute
+  '/porta-pallet': typeof PortaPalletRoute
+  '/projetos': typeof ProjetosRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/mini-porta-pallet': typeof MiniPortaPalletRoute
+  '/porta-pallet': typeof PortaPalletRoute
+  '/projetos': typeof ProjetosRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/mini-porta-pallet': typeof MiniPortaPalletRoute
+  '/porta-pallet': typeof PortaPalletRoute
+  '/projetos': typeof ProjetosRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/mini-porta-pallet'
+    | '/porta-pallet'
+    | '/projetos'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/mini-porta-pallet'
+    | '/porta-pallet'
+    | '/projetos'
+    | '/blog/$slug'
+    | '/blog'
+  id:
+    | '__root__'
+    | '/'
+    | '/mini-porta-pallet'
+    | '/porta-pallet'
+    | '/projetos'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MiniPortaPalletRoute: typeof MiniPortaPalletRoute
+  PortaPalletRoute: typeof PortaPalletRoute
+  ProjetosRoute: typeof ProjetosRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mini-porta-pallet': {
+      id: '/mini-porta-pallet'
+      path: '/mini-porta-pallet'
+      fullPath: '/mini-porta-pallet'
+      preLoaderRoute: typeof MiniPortaPalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/porta-pallet': {
+      id: '/porta-pallet'
+      path: '/porta-pallet'
+      fullPath: '/porta-pallet'
+      preLoaderRoute: typeof PortaPalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos': {
+      id: '/projetos'
+      path: '/projetos'
+      fullPath: '/projetos'
+      preLoaderRoute: typeof ProjetosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MiniPortaPalletRoute: MiniPortaPalletRoute,
+  PortaPalletRoute: PortaPalletRoute,
+  ProjetosRoute: ProjetosRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,7 +1,7 @@
-# Otimiza Porta Pallet — site
+# Meta Porta Pallet — site
 
-Landing page da **Otimiza Porta Pallet**: porta pallets, mini porta pallets, mezaninos e soluções de
-armazenagem. O objetivo do site é gerar pedidos de orçamento pelo WhatsApp.
+Site da **Meta Porta Pallet** (antes Otimiza): porta pallets, mini porta pallets, mezaninos e projetos
+de armazenagem. O objetivo do site é gerar pedidos de orçamento pelo WhatsApp.
 
 O site é gerado como **HTML estático** e pode ser hospedado em qualquer servidor comum, como a
 hospedagem compartilhada da Hostinger. Não há backend, banco de dados nem variáveis de ambiente.
@@ -13,7 +13,8 @@ hospedagem compartilhada da Hostinger. Não há backend, banco de dados nem vari
 | Interface        | [React 19](https://react.dev) + TypeScript                                                       |
 | Rotas e build    | [TanStack Start](https://tanstack.com/start) em modo pré-renderizado + [Vite](https://vite.dev)  |
 | Estilo           | [Tailwind CSS 4](https://tailwindcss.com) + CSS próprio em `src/styles`                          |
-| Componentes base | `Button` e `Dialog` no padrão [shadcn/ui](https://ui.shadcn.com) (Radix UI)                      |
+| Componentes base | `Dialog` no padrão [shadcn/ui](https://ui.shadcn.com) (Radix UI)                                 |
+| Blog             | Artigos em Markdown, convertidos com [marked](https://marked.js.org)                             |
 | Ícones           | [lucide-react](https://lucide.dev)                                                               |
 | Fontes           | Manrope e Barlow Condensed via [Fontsource](https://fontsource.org) (servidas pelo próprio site) |
 | Testes           | Vitest + Testing Library                                                                         |
@@ -41,56 +42,73 @@ bun run dev        # http://localhost:5173
 
 ```
 src/
-├── config/site.ts          dados da empresa: WhatsApp, telefone, e-mail, CNPJ, clientes, URL do site
-├── content/home.ts         textos, listas e imagens da página inicial
-├── routes/
-│   ├── __root.tsx          HTML base, metatags globais, páginas 404 e de erro
-│   └── index.tsx           página inicial: só monta as seções na ordem
+├── config/site.ts          WhatsApp, e-mail, CNPJ, região, parceiros, domínio e códigos de anúncios
+├── content/                textos e listas de cada página, fotos (images.ts) e menu (navigation.ts)
+│   └── blog/               artigos do blog, um arquivo .md por artigo
+├── routes/                 uma página por arquivo: início, porta-pallet, mini-porta-pallet,
+│                           projetos, blog (lista) e blog.$slug (artigo)
 ├── components/
-│   ├── sections/           uma seção da página por arquivo (hero, soluções, projetos…)
-│   ├── layout/             cabeçalho, rodapé e página de status (404/erro)
-│   ├── contact/            botão de orçamento, botão flutuante e aviso de WhatsApp
-│   ├── brand/              logo
-│   └── ui/                 componentes base (Button, Dialog)
-├── lib/                    funções utilitárias (link do WhatsApp, URLs de SEO, cn)
-├── styles/
-│   ├── tokens.css          fontes, cores e raios do tema (identidade visual)
-│   ├── base.css            estilos globais de HTML
-│   └── site.css            estilos das seções e componentes
-├── assets/
-│   ├── images/             fotos usadas na página
-│   └── brand/              logo oficial (ver abaixo)
-├── test/                   testes
-└── routeTree.gen.ts        gerado automaticamente pelo TanStack Router (não editar)
-public/                     arquivos copiados como estão: favicon, robots.txt, .htaccess
+│   ├── layout/             estrutura comum: cabeçalho, rodapé, seção, foto, aviso de cookies
+│   ├── sections/           seções das páginas (abertura, galeria, mezanino, segmentos, dúvidas…)
+│   ├── interactive/        simulador de níveis, comparação de layouts e pedidos rápidos
+│   ├── contact/            formulário, botão de orçamento e link do WhatsApp
+│   ├── blog/               cartão de artigo
+│   └── ui/                 Dialog (Radix)
+├── lib/                    WhatsApp, SEO, rastreamento e leitura do blog
+├── styles/                 tokens.css (cores e fontes), base.css e site.css
+├── assets/                 fotos e logo
+└── test/                   testes
+public/                     copiados como estão: .htaccess, 404, robots, favicon, compartilhar.jpg
 ```
+
+## Publicar um artigo no blog
+
+Crie um arquivo em `src/content/blog`, ex.: `como-calcular-corredor.md`. O nome do arquivo vira o
+endereço: `/blog/como-calcular-corredor/`. Use letras minúsculas, sem acento e com hífens.
+
+```md
+---
+titulo: Como calcular a largura do corredor
+resumo: Uma frase que aparece na lista do blog e no Google.
+categoria: Planejamento
+data: 2027-01-15
+capa: porta-pallet-corredor
+produto: porta-pallet
+---
+
+Primeiro parágrafo.
+
+## Um subtítulo
+
+Outro parágrafo, com **negrito** e [link](/porta-pallet/).
+
+- item de lista
+```
+
+- `capa`: nome de uma foto de `src/content/images.ts` ou o endereço de um arquivo novo em
+  `public/blog`, ex.: `/blog/corredor.jpg` (até 1200 px de largura).
+- `produto`: `porta-pallet` ou `mini-porta-pallet`. Define a chamada no fim do artigo.
+- Se faltar um campo, o build para e diz qual é.
+
+O artigo entra no site no próximo deploy.
 
 ## Tarefas comuns
 
-**Configurar WhatsApp, telefone, e-mail e CNPJ.** Edite `src/config/site.ts`. Campos vazios ficam
-ocultos no site. Enquanto `whatsappNumber` estiver vazio, os botões de orçamento mostram o aviso
-"WhatsApp em breve".
+**Trocar WhatsApp, e-mail, CNPJ ou região.** Edite `src/config/site.ts`. Campo vazio fica oculto.
 
-**Adicionar o logo oficial.** Coloque o arquivo em `src/assets/brand/logo.svg` (ou `logo.png` /
-`logo.webp`). O cabeçalho e o rodapé passam a usá-lo automaticamente; sem o arquivo, aparece o
-símbolo + nome em texto.
+**Ligar Google Analytics, Google Ads ou Meta Pixel.** Preencha `trackingConfig` em
+`src/config/site.ts`. Com algum código preenchido, o aviso de cookies aparece sozinho e nada carrega
+antes do aceite. Eventos: `page_view`, `orcamento_click`, `whatsapp_click` e `generate_lead`, todos
+com a página e as UTMs do anúncio.
 
-**Trocar fotos.** Substitua os arquivos em `src/assets/images` mantendo o nome, ou adicione novos e
-atualize os imports em `src/content/home.ts`. Prefira imagens com no máximo ~1920 px de largura e
-em WebP ou JPG comprimido.
+**Mostrar parceiros no rodapé.** Coloque os logos em `public/parceiros` e preencha `partners`.
 
-**Editar textos e produtos.** Os textos das listas (produtos, diferenciais, etapas) ficam em
-`src/content/home.ts`. Os títulos de cada seção ficam no componente da seção em
-`src/components/sections`.
+**Adicionar uma foto.** Salve `nome.webp` (até 1200 px) e `nome-p.webp` (640 px) em
+`src/assets/images` e registre as medidas em `src/content/images.ts`.
 
-**Mostrar clientes atendidos.** Preencha `clients` em `src/config/site.ts`. A seção aparece sozinha.
-
-**Criar uma seção nova.** Crie `src/components/sections/minha-secao.tsx`, use `SectionHeading`
-para o título, coloque os dados em `src/content/home.ts` e adicione o componente em
-`src/routes/index.tsx` na posição desejada.
-
-**Criar uma página nova.** Crie um arquivo em `src/routes` (ex.: `src/routes/sobre.tsx` vira
-`/sobre`). Ela é pré-renderizada no build se houver um link para ela no site.
+**Criar uma página de produto.** Copie `src/routes/mini-porta-pallet.tsx` e
+`src/content/mini-porta-pallet.ts`, ajuste os textos e inclua a página em
+`src/content/navigation.ts`. O sitemap é atualizado no build.
 
 **Mudar cores ou fontes.** Edite `src/styles/tokens.css`.
 
@@ -105,6 +123,9 @@ dessa pasta para `public_html` do domínio.
 2. No hPanel, abra o Gerenciador de Arquivos do domínio e envie o conteúdo de `dist/client` para
    `public_html` (ou use um cliente FTP como o FileZilla).
 
+**Não apague a pasta do sistema de orçamentos** (`app.metaportapallet.com.br`) se ela estiver dentro
+de `public_html`.
+
 ### Automático (GitHub Actions)
 
 O workflow `.github/workflows/deploy.yml` faz o build e envia por FTP a cada push na `main`. Para
@@ -114,11 +135,12 @@ ativar, em **Settings → Secrets and variables → Actions** do repositório:
 - **Variables:** `HOSTINGER_DEPLOY` = `true` e, se necessário, `FTP_SERVER_DIR` (padrão
   `public_html/`)
 
-O arquivo `public/.htaccess` força HTTPS e configura cache para os arquivos estáticos. Lembre de
+O `public/.htaccess` força HTTPS, leva o endereço sem `www` para o oficial e mostra a página 404. O
+cache longo fica só em `public/assets/.htaccess`, para não afetar o sistema em subpasta. Lembre de
 ativar o SSL gratuito do domínio no hPanel.
 
-Depois de definir o domínio, preencha `url` em `src/config/site.ts` para gerar as tags de SEO com
-endereço absoluto (`canonical`, `og:url`, `og:image`).
+`public/sw.js` limpa o cache do sistema de orçamentos no navegador de quem o usou em
+`www.metaportapallet.com.br`. Pode ser apagado depois de alguns meses.
 
 ## Qualidade
 
