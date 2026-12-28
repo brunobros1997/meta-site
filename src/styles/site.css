@@ -1153,6 +1153,24 @@ textarea {
 .sec-dark .fino {
   color: var(--industrial-muted);
 }
+/* Telas largas: abertura mais alta e foto mais estreita, para a foto em pé não ser cortada. */
+@media (min-width: 1440px) {
+  .hero {
+    min-height: min(84vh, max(640px, 40vw));
+  }
+  .hero .bg:not(.bg-wide) {
+    width: max(47vw, 820px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%);
+    mask-image: linear-gradient(90deg, transparent, #000 28%);
+  }
+  .hero:has(.bg:not(.bg-wide)):before {
+    background: linear-gradient(
+      90deg,
+      oklch(0.165 0.003 255/0.9) 44%,
+      oklch(0.165 0.003 255/0) 60%
+    );
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;

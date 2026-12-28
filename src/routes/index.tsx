@@ -45,10 +45,8 @@ function HomePage() {
         text="Porta pallets, mini porta pallets e mezaninos para aproveitar melhor seu espaço e organizar sua operação."
         cta="Solicitar orçamento"
         product={UNDECIDED}
-        photo="galpao-porta-pallets"
+        photo="porta-pallet-carregado"
         position="62% 50%"
-        wide
-        illustrative
       />
       <Section>
         <Heading

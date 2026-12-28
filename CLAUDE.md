@@ -79,7 +79,7 @@ códigos de anúncios e foto real de mezanino**. Nunca invente esses dados nem c
 pareçam reais. Campo vazio em `src/config/site.ts` fica oculto. O WhatsApp atual é provisório.
 
 As fotos de porta pallet e mini são de obras do Bruno, com uso autorizado (informado por ele em
-27/12/2026). As imagens da abertura do início, do mezanino e de projetos são ilustrativas e devem
+27/12/2026). As imagens do mezanino e de projetos são ilustrativas e devem
 manter esse aviso.
 
 ## Deploy

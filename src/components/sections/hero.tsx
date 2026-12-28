@@ -41,7 +41,7 @@ export function Hero(props: Props) {
           className={props.wide ? "bg bg-wide" : "bg"}
           src={photo.src}
           srcSet={photo.srcSet || undefined}
-          sizes={props.wide ? "100vw" : "(min-width: 960px) 62vw, 100vw"}
+          sizes={props.wide ? "100vw" : "(min-width: 1440px) 47vw, (min-width: 960px) 62vw, 100vw"}
           width={photo.width}
           height={photo.height}
           alt=""

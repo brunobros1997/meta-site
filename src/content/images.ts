@@ -8,7 +8,7 @@ const files = import.meta.glob<string>("../assets/images/*.webp", {
 });
 
 const sizes = {
-  "galpao-porta-pallets": { width: 1920, height: 1024, smallWidth: 960 },
+  "porta-pallet-carregado": { width: 1067, height: 1520, smallWidth: 640 },
   "mezanino-antes": { width: 1200, height: 900, smallWidth: 640 },
   "mezanino-em-porta-pallet": { width: 1200, height: 900, smallWidth: 640 },
   "mini-porta-pallet-caixas": { width: 900, height: 1500, smallWidth: 640 },
