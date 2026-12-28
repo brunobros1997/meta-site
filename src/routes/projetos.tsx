@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { QuoteForm } from "@/components/contact/quote-form";
+import sectionDrawing from "@/assets/drawings/corte-galpao.svg?raw";
+import { WhatsAppLink } from "@/components/contact/whatsapp-link";
 import { LayoutComparison } from "@/components/interactive/layout-comparison";
 import { PageLayout } from "@/components/layout/page-layout";
-import { Heading, ItemList, Section } from "@/components/layout/section";
-import { Hero } from "@/components/sections/hero";
-import { Segments } from "@/components/sections/segments";
-import { considerations, seo, steps } from "@/content/projetos";
+import { Section } from "@/components/layout/section";
+import { Survey } from "@/components/sections/survey";
+import { checklist, seo } from "@/content/projetos";
 import { pageHead } from "@/lib/seo";
+import { PROJECT } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/projetos")({
   head: () => pageHead({ ...seo, path: "/projetos/" }),
@@ -16,66 +17,50 @@ export const Route = createFileRoute("/projetos")({
 
 function ProjetosPage() {
   return (
-    <PageLayout product="Projeto de armazenagem">
-      <Hero
-        eyebrow="PROJETOS DE ARMAZENAGEM"
-        title={
-          <>
-            Seu estoque projetado por <span>arquiteto.</span>
-          </>
-        }
-        text="Mais de 10 anos de experiência em verticalização de estoque para definir o layout antes da estrutura."
-        cta="Solicitar projeto"
-        product="Projeto de armazenagem"
-        photo="projeto-galpao-3d"
-        mobilePhoto="projeto-galpao-3d-celular"
-        wide
-        illustrative
-      />
-      <LayoutComparison />
-      <Section tone="dark">
-        <div className="split mid">
-          <Heading eyebrow="QUEM PROJETA" title="Arquitetura aplicada à armazenagem" />
+    <PageLayout product={PROJECT}>
+      <section className="prancha dt-escuro">
+        <div className="wrap prancha-topo">
+          <h1>O projeto do seu galpão, antes da primeira longarina.</h1>
           <div>
-            <p className="big">
-              Um estoque é um espaço de trabalho. Tem circulação, pé-direito, piso, iluminação e
-              gente. O projeto parte disso, e a estrutura vem depois.
+            <p className="lead">
+              Sou arquiteto e trabalho há mais de 10 anos com verticalização de estoque. Desenho
+              onde cada palete fica e por onde a máquina passa, para você decidir olhando a planta.
             </p>
-            <dl className="specs">
-              <div>
-                <dt>Formação</dt>
-                <dd>Arquiteto</dd>
-              </div>
-              <div>
-                <dt>Experiência</dt>
-                <dd>Mais de 10 anos em verticalização de estoque</dd>
-              </div>
-            </dl>
+            <div className="actions">
+              <WhatsAppLink product={PROJECT}>Quero o projeto do meu galpão</WhatsAppLink>
+            </div>
           </div>
         </div>
-      </Section>
+        {/* Desenho do próprio repositório, em src/assets/drawings. */}
+        <div
+          className="corte"
+          tabIndex={0}
+          role="region"
+          aria-label="Desenho do galpão em corte"
+          dangerouslySetInnerHTML={{ __html: sectionDrawing }}
+        />
+        <p className="wrap legenda">
+          Corte de estudo, com medidas ilustrativas.<span> Arraste para ver o galpão inteiro.</span>
+        </p>
+      </section>
+      <Survey />
+      <LayoutComparison />
       <Section>
-        <div className="lado">
-          <Heading title="O que entra na prancheta" />
-          <ItemList items={considerations} />
+        <div className="comecar">
+          <div>
+            <h2 className="titulo">Para começar, me mande o que tiver</h2>
+            <p className="texto-curto">Faltou alguma coisa? A gente resolve na conversa.</p>
+            <WhatsAppLink className="btn dk" product={PROJECT}>
+              Mandar pelo WhatsApp
+            </WhatsAppLink>
+          </div>
+          <ul className="mande">
+            {checklist.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </Section>
-      <Section tone="soft">
-        <Heading title="Do levantamento à proposta" />
-        <ol className="etapas">
-          {steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-      <Segments />
-      <QuoteForm
-        title="Mostre o seu espaço"
-        text="Descreva o galpão em poucas palavras. A planta e as fotos você envia depois, na própria conversa do WhatsApp."
-      />
     </PageLayout>
   );
 }

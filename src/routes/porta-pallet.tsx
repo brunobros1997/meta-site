@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { QuoteForm } from "@/components/contact/quote-form";
+import { Closing } from "@/components/contact/closing";
 import { OrderBuilder } from "@/components/interactive/order-builder";
 import { RackSimulator } from "@/components/interactive/rack-simulator";
 import { PageLayout } from "@/components/layout/page-layout";
+import { Picture } from "@/components/layout/picture";
 import { Heading, ItemList, Section } from "@/components/layout/section";
 import { Architect } from "@/components/sections/architect";
 import { Faq } from "@/components/sections/faq";
@@ -43,7 +44,15 @@ function PortaPalletPage() {
       </Section>
       <Section>
         <Heading title="Onde se aplica" />
-        <ItemList items={applications} columns />
+        <div className="aplica">
+          {applications.map(({ photo, title, text }) => (
+            <article key={photo}>
+              <Picture name={photo} alt="" sizes="(min-width: 700px) 24vw, 46vw" />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
       </Section>
       <Parts photo="porta-pallet-montantes" alt="Montantes e longarinas de um porta pallet">
         <li>
@@ -61,9 +70,10 @@ function PortaPalletPage() {
       <Gallery title="Do pneu à caixa, cada carga no seu nível" items={gallery} />
       <OrderBuilder />
       <Faq items={questions} />
-      <QuoteForm
+      <Closing
+        product="Porta Pallet"
         title="Peça o orçamento do seu porta pallet"
-        text="Três campos bastam para começar. As medidas podem vir depois, na conversa."
+        text="Chame com o que você já souber. As medidas podem vir depois, na conversa."
       />
     </PageLayout>
   );

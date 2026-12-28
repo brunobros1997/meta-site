@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { parseUtm, utmReference } from "@/lib/tracking";
-import { UNDECIDED, buildWhatsAppUrl, productMessage, quoteMessage } from "@/lib/whatsapp";
+import { PROJECT, buildWhatsAppUrl, productMessage } from "@/lib/whatsapp";
 
 describe("WhatsApp", () => {
   it("retorna null quando não há número", () => {
@@ -15,15 +15,16 @@ describe("WhatsApp", () => {
     expect(new URL(url!).searchParams.get("text")).toBe("Olá! Tudo bem?");
   });
 
-  it("cita o produto só quando ele foi escolhido", () => {
-    expect(productMessage("Mezanino")).toContain("orçamento de Mezanino");
-    expect(productMessage(UNDECIDED)).toMatch(/quero um orçamento\.$/);
+  it("cita o produto só quando ele é informado", () => {
+    expect(productMessage("Mezanino")).toMatch(/quero um orçamento de Mezanino\.$/);
+    expect(productMessage()).toMatch(/quero um orçamento\.$/);
+    expect(productMessage(PROJECT)).toMatch(/quero um projeto de armazenagem para o meu galpão\.$/);
   });
 
-  it("monta o pedido e omite detalhes vazios", () => {
-    const request = { name: " Ana ", phone: "86999990000", city: "Cidade/UF", product: "Mezanino" };
-    expect(quoteMessage({ ...request, details: " " })).not.toContain("Detalhes");
-    expect(quoteMessage({ ...request, details: "80 paletes" })).toContain("Detalhes: 80 paletes");
+  it("acrescenta as respostas do visitante, uma por linha", () => {
+    expect(productMessage("Porta Pallet", ["Paletes: 80", "Mezanino: Não"])).toMatch(
+      /\.\nPaletes: 80\nMezanino: Não$/,
+    );
   });
 
   it("acrescenta a origem do anúncio", () => {

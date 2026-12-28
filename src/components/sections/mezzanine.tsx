@@ -1,9 +1,8 @@
 import { useState } from "react";
 
-import { QuoteButton } from "@/components/contact/quote-button";
 import { WhatsAppLink } from "@/components/contact/whatsapp-link";
 import { Picture } from "@/components/layout/picture";
-import { Arrow, Heading, Section } from "@/components/layout/section";
+import { Heading, Section } from "@/components/layout/section";
 
 export function Mezzanine() {
   const [withFloor, setWithFloor] = useState(true);
@@ -42,6 +41,7 @@ export function Mezzanine() {
               Com mezanino
             </button>
           </div>
+          <p className="fino">Imagem ilustrativa.</p>
         </div>
         <div>
           <Heading
@@ -62,12 +62,7 @@ export function Mezzanine() {
             </li>
           </ul>
           <div className="actions">
-            <QuoteButton product="Mezanino">
-              Quero um segundo andar <Arrow />
-            </QuoteButton>
-            <WhatsAppLink className="btn dk" product="Porta Pallet com Mezanino">
-              Tirar dúvidas
-            </WhatsAppLink>
+            <WhatsAppLink product="Mezanino">Quero um segundo andar</WhatsAppLink>
           </div>
         </div>
       </div>

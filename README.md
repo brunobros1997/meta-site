@@ -49,14 +49,14 @@ src/
 │                           projetos, blog (lista) e blog.$slug (artigo)
 ├── components/
 │   ├── layout/             estrutura comum: cabeçalho, rodapé, seção, foto, aviso de cookies
-│   ├── sections/           seções das páginas (abertura, galeria, mezanino, segmentos, dúvidas…)
+│   ├── sections/           seções das páginas (abertura, obras, galeria, mezanino, segmentos, dúvidas…)
 │   ├── interactive/        simulador de níveis, comparação de layouts e pedidos rápidos
-│   ├── contact/            formulário, botão de orçamento e link do WhatsApp
+│   ├── contact/            link do WhatsApp e faixa final das páginas
 │   ├── blog/               cartão de artigo
 │   └── ui/                 Dialog (Radix)
 ├── lib/                    WhatsApp, SEO, rastreamento e leitura do blog
 ├── styles/                 tokens.css (cores e fontes), base.css e site.css
-├── assets/                 fotos e logo
+├── assets/                 fotos (images), desenhos técnicos (drawings) e logo (brand)
 └── test/                   testes
 public/                     copiados como estão: .htaccess, 404, robots, favicon, compartilhar.jpg
 ```
@@ -98,13 +98,14 @@ O artigo entra no site no próximo deploy.
 
 **Ligar Google Analytics, Google Ads ou Meta Pixel.** Preencha `trackingConfig` em
 `src/config/site.ts`. Com algum código preenchido, o aviso de cookies aparece sozinho e nada carrega
-antes do aceite. Eventos: `page_view`, `orcamento_click`, `whatsapp_click` e `generate_lead`, todos
-com a página e as UTMs do anúncio.
+antes do aceite. Eventos: `page_view` e `whatsapp_click` (o contato, contado como
+conversão), os dois com a página e as UTMs do anúncio.
 
 **Mostrar parceiros no rodapé.** Coloque os logos em `public/parceiros` e preencha `partners`.
 
 **Adicionar uma foto.** Salve `nome.webp` (até 1200 px) e `nome-p.webp` (640 px) em
-`src/assets/images` e registre as medidas em `src/content/images.ts`.
+`src/assets/images` e registre as medidas em `src/content/images.ts`. Foto de abertura de página pode ter
+também `nome-abertura.webp` (828 × 552 px, deitada), que é a versão usada no celular.
 
 **Criar uma página de produto.** Copie `src/routes/mini-porta-pallet.tsx` e
 `src/content/mini-porta-pallet.ts`, ajuste os textos e inclua a página em

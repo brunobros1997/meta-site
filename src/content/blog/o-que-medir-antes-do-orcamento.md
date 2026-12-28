@@ -3,7 +3,7 @@ titulo: O que medir antes de pedir um orçamento de porta pallet
 resumo: Cinco informações que evitam idas e vindas e deixam a proposta mais próxima do que você precisa.
 categoria: Planejamento
 data: 2026-12-28
-capa: projeto-layout-3d
+capa: projeto-desenho-corte
 produto: porta-pallet
 ---
 

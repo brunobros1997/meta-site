@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PostCard } from "@/components/blog/post-card";
-import { QuoteForm } from "@/components/contact/quote-form";
+import { Closing } from "@/components/contact/closing";
 import { PageLayout } from "@/components/layout/page-layout";
 import { Section } from "@/components/layout/section";
 import { posts } from "@/lib/blog";
@@ -41,7 +41,7 @@ function BlogPage() {
           ))}
         </div>
       </Section>
-      <QuoteForm title="Ficou com alguma dúvida?" text="Conte o seu caso e peça uma orientação." />
+      <Closing title="Ficou com alguma dúvida?" text="Conte o seu caso e peça uma orientação." />
     </PageLayout>
   );
 }

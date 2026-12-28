@@ -1,161 +1,109 @@
 import { useState } from "react";
 
-import { Heading, Section } from "@/components/layout/section";
+import logo from "@/assets/brand/logo-curta-fundo-claro.svg";
+import counterbalancePlan from "@/assets/drawings/planta-contrabalancada.svg?raw";
+import reachPlan from "@/assets/drawings/planta-retratil.svg?raw";
+import { Section } from "@/components/layout/section";
+import { siteConfig } from "@/config/site";
 
-const SCALE = 10;
-const LEFT = 26;
-const TOP = 14;
-const RACK_DEPTH = 1.2;
-const BAY = 2.4;
-const BAYS = 10;
-const INK = "#3a3d42";
-
-const plans = {
-  counterbalance: {
-    label: "Empilhadeira contrabalançada",
-    aisle: 3.6,
-    doubleRows: 2,
-    text: "Corredores mais largos e uma faixa livre para receber e conferir.",
+/** Os números saem dos próprios desenhos: 10 módulos de 2 paletes por fileira. */
+const plans = [
+  {
+    name: "Contrabalançada",
+    drawing: counterbalancePlan,
+    aisle: "3,60 m",
+    pallets: "120",
+    free: "3,70 m",
   },
-  reach: {
-    label: "Empilhadeira retrátil",
-    aisle: 2.8,
-    doubleRows: 3,
-    text: "Corredores mais estreitos abrem espaço para mais uma fileira dupla.",
-  },
-};
-type PlanKey = keyof typeof plans;
+  { name: "Retrátil", drawing: reachPlan, aisle: "2,80 m", pallets: "160", free: "0,90 m" },
+];
+const rows = [
+  { label: "Corredor", key: "aisle" },
+  { label: "Paletes por nível", key: "pallets" },
+  { label: "Faixa livre no fundo", key: "free" },
+] as const;
 
-/** Posição das fileiras e dos corredores, em metros, a partir da parede de cima. */
-function buildPlan({ aisle, doubleRows }: { aisle: number; doubleRows: number }) {
-  let y = 0.1;
-  const rows = [y];
-  const aisles: number[] = [];
-  y += RACK_DEPTH;
-  for (let i = 0; i < doubleRows; i++) {
-    aisles.push(y + aisle / 2);
-    y += aisle;
-    rows.push(y, y + RACK_DEPTH + 0.2);
-    y += 2 * RACK_DEPTH + 0.2;
-  }
-  aisles.push(y + aisle / 2);
-  y += aisle;
-  rows.push(y);
-  return { rows, aisles, end: y + RACK_DEPTH };
-}
-
+/** Duas plantas do mesmo galpão, com a tabela que mostra o que se ganha e o que se perde. */
 export function LayoutComparison() {
-  const [selected, setSelected] = useState<PlanKey>("counterbalance");
-  const plan = plans[selected];
-  const { rows, aisles, end } = buildPlan(plan);
-  const pallets = rows.length * BAYS * 2;
-  const text = { textAnchor: "middle", fontSize: 11, fill: INK } as const;
-
+  const [selected, setSelected] = useState(0);
+  const mark = (index: number) => (index === selected ? "on" : undefined);
   return (
-    <Section>
-      <div className="split mid">
+    <Section tone="soft">
+      <div className="comparacao">
         <div>
-          <Heading
-            eyebrow="O LAYOUT DECIDE"
-            title="O mesmo galpão, dois projetos"
-            text="Trocar o equipamento muda a largura do corredor. E o corredor muda quanto cabe."
-          />
-          <div className="chips opc" role="group" aria-label="Equipamento">
-            {(Object.keys(plans) as PlanKey[]).map((key) => (
+          <h2 className="titulo">
+            Mesmo galpão, outra empilhadeira: 40&nbsp;paletes a mais por nível
+          </h2>
+          <div className="troca" role="group" aria-label="Escolha a empilhadeira">
+            {plans.map((plan, index) => (
               <button
-                key={key}
+                key={plan.name}
                 type="button"
-                className="chip"
-                aria-pressed={key === selected}
-                onClick={() => setSelected(key)}
+                aria-pressed={index === selected}
+                onClick={() => setSelected(index)}
               >
-                {plans[key].label}
+                {plan.name}
               </button>
             ))}
           </div>
-          <p className="conta">
-            <output>{pallets}</output> paletes por nível
-          </p>
-          <p className="plan-text">{plan.text}</p>
-          <p className="fino">
-            Estudo ilustrativo: galpão de 30 × 22 m. O corredor real depende do modelo do
-            equipamento e da carga.
+          <table className="numeros">
+            <thead>
+              <tr>
+                <td />
+                {plans.map((plan, index) => (
+                  <th key={plan.name} scope="col" className={mark(index)}>
+                    {plan.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.key}>
+                  <th scope="row">{row.label}</th>
+                  {plans.map((plan, index) => (
+                    <td key={plan.name} className={mark(index)}>
+                      {plan[row.key]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="texto-curto">
+            A retrátil ganha posição, mas come a área de conferência. Se o seu recebimento é
+            apertado, talvez não valha. É essa conta que o projeto põe na mesa antes da compra.
           </p>
         </div>
-        <div className="planta">
-          <svg
-            viewBox="0 0 336 262"
-            role="img"
-            aria-label={`Planta com ${pallets} paletes por nível`}
-          >
-            <rect
-              x={LEFT}
-              y={TOP}
-              width="300"
-              height="220"
-              fill="#fff"
-              stroke="#22252a"
-              strokeWidth="3"
+        <div className="folha dt-claro">
+          {plans.map((plan, index) => (
+            // Desenho do próprio repositório, em src/assets/drawings.
+            <div
+              key={plan.name}
+              hidden={index !== selected}
+              dangerouslySetInnerHTML={{ __html: plan.drawing }}
             />
-            <path d={`M${LEFT + 300} ${TOP + 80}v60`} stroke="#fff" strokeWidth="5" />
-            {rows.map((row) =>
-              Array.from({ length: BAYS }, (_, bay) => {
-                const x = 0.6 + bay * BAY;
-                return (
-                  <g key={`${row}-${bay}`}>
-                    <rect
-                      x={LEFT + x * SCALE}
-                      y={TOP + row * SCALE}
-                      width={BAY * SCALE}
-                      height={RACK_DEPTH * SCALE}
-                      fill="none"
-                      stroke="#e2571f"
-                    />
-                    {[0, 1].map((slot) => (
-                      <rect
-                        key={slot}
-                        x={LEFT + (x + 0.12 + slot * 1.13) * SCALE}
-                        y={TOP + (row + 0.12) * SCALE}
-                        width="10"
-                        height="9.6"
-                        fill="#d3a876"
-                      />
-                    ))}
-                  </g>
-                );
-              }),
-            )}
-            {aisles.map((aisle) => (
-              <text key={aisle} x={LEFT + 126} y={TOP + aisle * SCALE + 4} {...text}>
-                corredor {String(plan.aisle).replace(".", ",")} m
-              </text>
-            ))}
-            {selected === "counterbalance" && (
-              <text
-                x={LEFT + 126}
-                y={TOP + ((end + 22) / 2) * SCALE + 4}
-                {...text}
-                fontWeight="700"
-              >
-                área livre
-              </text>
-            )}
-            <text transform={`translate(${LEFT + 274} ${TOP + 110}) rotate(90)`} {...text}>
-              circulação e doca
-            </text>
-            <path
-              d={`M${LEFT} 246h300M${LEFT} 242v8M${LEFT + 300} 242v8M12 ${TOP}v220M8 ${TOP}h8M8 ${TOP + 220}h8`}
-              stroke={INK}
-            />
-            <rect x={LEFT + 128} y="238" width="44" height="16" fill="#fbfbfb" />
-            <text x={LEFT + 150} y="250" {...text}>
-              30 m
-            </text>
-            <rect x="4" y={TOP + 90} width="16" height="40" fill="#fbfbfb" />
-            <text transform={`translate(16 ${TOP + 110}) rotate(-90)`} {...text}>
-              22 m
-            </text>
-          </svg>
+          ))}
+          <dl className="carimbo">
+            <div className="marca">
+              <dt className="sr-only">Projeto</dt>
+              <dd>
+                <img src={logo} alt={siteConfig.name} width="72" height="26" />
+              </dd>
+            </div>
+            <div>
+              <dt>Conteúdo</dt>
+              <dd>Planta de layout</dd>
+            </div>
+            <div>
+              <dt>Galpão</dt>
+              <dd>30 × 22 m, exemplo</dd>
+            </div>
+            <div>
+              <dt>Folha</dt>
+              <dd>{selected + 1}/2</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </Section>

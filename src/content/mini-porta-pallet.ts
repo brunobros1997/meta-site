@@ -37,9 +37,14 @@ export const comparison: [string, string, string][] = [
 ];
 
 export const gallery: GalleryItem[] = [
-  { photo: "mini-porta-pallet-corredor", caption: "Corredor com estruturas dos dois lados" },
-  { photo: "mini-porta-pallet-cinza", caption: "Acabamento em cinza" },
-  { photo: "mini-porta-pallet-loja", caption: "Combinado com prateleiras de loja" },
+  { photo: "mini-porta-pallet-corredor", alt: "Corredor com estruturas dos dois lados" },
+  { photo: "mini-porta-pallet-loja-tintas", alt: "Mini porta pallet em loja de tintas" },
+  { photo: "mini-porta-pallet-cinza", alt: "Mini porta pallet com acabamento cinza" },
+  { photo: "mini-porta-pallet-planos-brancos", alt: "Mini porta pallet com planos brancos" },
+  { photo: "mini-porta-pallet-ferragens", alt: "Mini porta pallet em loja de ferragens" },
+  { photo: "mini-porta-pallet-varios-niveis", alt: "Vários níveis em pé-direito baixo" },
+  { photo: "mini-porta-pallet-loja", alt: "Mini porta pallet com prateleiras de loja" },
+  { photo: "mini-porta-pallet-exposicao", alt: "Estoque em cima e exposição embaixo" },
 ];
 
 export const questions: Question[] = [

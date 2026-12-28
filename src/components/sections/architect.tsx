@@ -8,7 +8,10 @@ export function Architect() {
     <Section>
       <div className="split mid">
         <figure className="pic plana">
-          <Picture name="projeto-layout-3d" alt="Estudo de layout em 3D (imagem ilustrativa)" />
+          <Picture
+            name="projeto-desenho-corte"
+            alt="Desenho em corte de um galpão com porta pallets e empilhadeira"
+          />
         </figure>
         <div>
           <Heading

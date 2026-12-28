@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { QuoteButton } from "@/components/contact/quote-button";
-import { Arrow, Heading, Section } from "@/components/layout/section";
+import { WhatsAppLink } from "@/components/contact/whatsapp-link";
+import { Heading, Section } from "@/components/layout/section";
 
 type Question = {
   key: string;
@@ -26,13 +26,12 @@ const questions: Question[] = [
   },
 ];
 
-/** Perguntas rápidas sobre o galpão; as respostas vão para os detalhes do formulário. */
+/** Perguntas rápidas sobre o galpão; as respostas vão prontas na mensagem do WhatsApp. */
 export function OrderBuilder() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const details = questions
     .filter(({ key }) => answers[key]?.trim())
-    .map(({ key }) => `${key}: ${answers[key]?.trim()}`)
-    .join("; ");
+    .map(({ key }) => `${key}: ${answers[key]?.trim()}`);
   const answer = (key: string) => (event: { target: { value: string } }) =>
     setAnswers((current) => ({ ...current, [key]: event.target.value }));
 
@@ -42,7 +41,7 @@ export function OrderBuilder() {
         <Heading
           eyebrow="MONTE SEU PEDIDO"
           title="Passe o que souber. O resto a gente levanta com você."
-          text="As respostas já vão para o formulário."
+          text="As respostas já vão prontas na mensagem."
         />
         <div className="pedido">
           {questions.map(({ key, label, inputMode, options }) => (
@@ -60,9 +59,9 @@ export function OrderBuilder() {
               )}
             </label>
           ))}
-          <QuoteButton product="Porta Pallet" details={details}>
-            Continuar pedido <Arrow />
-          </QuoteButton>
+          <WhatsAppLink product="Porta Pallet" details={details}>
+            Enviar pelo WhatsApp
+          </WhatsAppLink>
         </div>
       </div>
     </Section>

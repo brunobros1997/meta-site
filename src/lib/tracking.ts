@@ -121,17 +121,16 @@ export function loadTracking() {
 const PIXEL_EVENTS: Record<string, string> = {
   page_view: "PageView",
   whatsapp_click: "Contact",
-  generate_lead: "Lead",
 };
 
-/** Eventos do site: page_view, orcamento_click, whatsapp_click e generate_lead. */
+/** Eventos do site: page_view e whatsapp_click (o contato, contado como conversão). */
 export function track(event: string, params: Params = {}) {
   const data = { pagina: window.location.pathname, ...getUtm(), ...params };
   if (trackingConfig.gtmId || !window.gtag) (window.dataLayer ??= []).push({ event, ...data });
   else window.gtag("event", event, data);
 
   const { adsId, adsLabel } = trackingConfig;
-  if (window.gtag && adsId && adsLabel && (event === "generate_lead" || event === "whatsapp_click"))
+  if (window.gtag && adsId && adsLabel && event === "whatsapp_click")
     window.gtag("event", "conversion", { send_to: `${adsId}/${adsLabel}` });
 
   const pixelEvent = PIXEL_EVENTS[event];

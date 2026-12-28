@@ -1,7 +1,7 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
 import { PostCard } from "@/components/blog/post-card";
-import { QuoteForm } from "@/components/contact/quote-form";
+import { Closing } from "@/components/contact/closing";
 import { WhatsAppLink } from "@/components/contact/whatsapp-link";
 import { PageLayout } from "@/components/layout/page-layout";
 import { Heading, Section } from "@/components/layout/section";
@@ -96,7 +96,11 @@ function PostPage() {
           </div>
         </Section>
       )}
-      <QuoteForm title="Peça seu orçamento" text="Três campos bastam para começar." />
+      <Closing
+        title="Peça seu orçamento"
+        text="Conte o que vai armazenar e receba uma orientação."
+        product={product}
+      />
     </PageLayout>
   );
 }

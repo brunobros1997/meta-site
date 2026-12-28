@@ -1,6 +1,6 @@
 import { getPhoto, type PhotoName } from "@/content/images";
 
-type Props = { name: PhotoName; alt: string; sizes?: string };
+type Props = { name: PhotoName; alt: string; sizes?: string | undefined };
 
 /** Foto do site: carrega o arquivo menor no celular e só quando estiver perto da tela. */
 export function Picture({

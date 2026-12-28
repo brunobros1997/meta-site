@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 
 import logo from "@/assets/brand/logo-cabecalho.svg";
-import { QuoteButton } from "@/components/contact/quote-button";
+import { WhatsAppLink } from "@/components/contact/whatsapp-link";
 import { siteConfig } from "@/config/site";
 import { navLinks } from "@/content/navigation";
 
-export function SiteHeader() {
+export function SiteHeader({ product }: { product?: string | undefined }) {
   const [open, setOpen] = useState(false);
   return (
     <header className="top">
@@ -26,7 +26,14 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <QuoteButton className="btn orc">Orçamento</QuoteButton>
+        <WhatsAppLink
+          className="btn orc"
+          product={product}
+          icon={false}
+          label="Pedir orçamento no WhatsApp"
+        >
+          Orçamento
+        </WhatsAppLink>
         <button
           type="button"
           className="menu-btn"

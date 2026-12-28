@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { PostCard } from "@/components/blog/post-card";
-import { QuoteForm } from "@/components/contact/quote-form";
+import { Closing } from "@/components/contact/closing";
 import { WhatsAppLink } from "@/components/contact/whatsapp-link";
 import { PageLayout } from "@/components/layout/page-layout";
 import { Picture } from "@/components/layout/picture";
@@ -9,11 +9,11 @@ import { Arrow, Heading, ItemList, Section } from "@/components/layout/section";
 import { Architect } from "@/components/sections/architect";
 import { Hero } from "@/components/sections/hero";
 import { Segments } from "@/components/sections/segments";
+import { Works } from "@/components/sections/works";
 import { siteConfig } from "@/config/site";
-import { advantages, seo } from "@/content/home";
+import { advantages, seo, works } from "@/content/home";
 import { posts } from "@/lib/blog";
 import { absoluteUrl, pageHead } from "@/lib/seo";
-import { UNDECIDED } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -44,7 +44,6 @@ function HomePage() {
         }
         text="Porta pallets, mini porta pallets e mezaninos para aproveitar melhor seu espaço e organizar sua operação."
         cta="Solicitar orçamento"
-        product={UNDECIDED}
         photo="porta-pallet-carregado"
         position="62% 50%"
       />
@@ -90,7 +89,7 @@ function HomePage() {
             </div>
           </article>
           <article>
-            <Picture name="projeto-layout-3d" alt="" sizes="104px" />
+            <Picture name="projeto-desenho-corte" alt="" sizes="104px" />
             <div>
               <h3>Projeto de armazenagem</h3>
               <p>Layout planejado conforme o espaço e a operação.</p>
@@ -101,6 +100,7 @@ function HomePage() {
           </article>
         </div>
       </Section>
+      <Works items={works} />
       <Section tone="dark">
         <div className="lado">
           <Heading
@@ -111,7 +111,7 @@ function HomePage() {
         </div>
       </Section>
       <Architect />
-      <Segments tone="soft" />
+      <Segments />
       <Section>
         <div className="topo">
           <Heading eyebrow="BLOG" title="Para comprar e organizar melhor" />
@@ -125,7 +125,7 @@ function HomePage() {
           ))}
         </div>
       </Section>
-      <QuoteForm
+      <Closing
         title="Vamos encontrar a solução ideal para sua armazenagem?"
         text="Conte o que precisa guardar e onde. Se ainda não souber qual estrutura usar, tudo bem."
       />

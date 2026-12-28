@@ -2,6 +2,7 @@
 import type { Item } from "@/components/layout/section";
 import type { Question } from "@/components/sections/faq";
 import type { GalleryItem } from "@/components/sections/gallery";
+import type { PhotoName } from "./images";
 
 export const seo = {
   title: "Porta Pallet para galpões | Meta Porta Pallet",
@@ -25,17 +26,38 @@ export const benefits: Item[] = [
   },
 ];
 
-export const applications: Item[] = [
-  { title: "Indústrias", text: "Matéria-prima e produto acabado." },
-  { title: "Distribuidoras e atacados", text: "Grande volume e reposição frequente." },
-  { title: "Operadores logísticos", text: "Cargas de vários clientes, bem identificadas." },
-  { title: "Centrais de varejo", text: "Estoque que abastece as lojas." },
+export const applications: (Item & { photo: PhotoName })[] = [
+  {
+    photo: "aplicacao-industria",
+    title: "Indústrias",
+    text: "Matéria-prima e produto acabado.",
+  },
+  {
+    photo: "aplicacao-distribuidora",
+    title: "Distribuidoras e atacados",
+    text: "Grande volume e reposição frequente.",
+  },
+  {
+    photo: "aplicacao-logistica",
+    title: "Operadores logísticos",
+    text: "Cargas de vários clientes, bem identificadas.",
+  },
+  {
+    photo: "aplicacao-varejo",
+    title: "Centrais de varejo",
+    text: "Estoque que abastece as lojas.",
+  },
 ];
 
 export const gallery: GalleryItem[] = [
-  { photo: "porta-pallet-pneus", caption: "Pneus em paletes, com corredor livre" },
-  { photo: "porta-pallet-cargas-volumosas", caption: "Cargas volumosas em vários níveis" },
-  { photo: "porta-pallet-protetor", caption: "Protetor de coluna e proteção lateral" },
+  { photo: "porta-pallet-pneus", alt: "Pneus em paletes, com corredor livre" },
+  { photo: "porta-pallet-cargas-volumosas", alt: "Cargas volumosas em vários níveis" },
+  { photo: "porta-pallet-corredor-central", alt: "Corredor central em galpão alto" },
+  { photo: "porta-pallet-protetor", alt: "Protetor de coluna e proteção lateral" },
+  { photo: "segmento-alimentos", alt: "Sacaria paletizada em porta pallet" },
+  { photo: "porta-pallet-bobinas", alt: "Bobinas de cabo em eixo na estrutura" },
+  { photo: "porta-pallet-parede", alt: "Fileira de porta pallet encostada na parede" },
+  { photo: "porta-pallet-longarinas", alt: "Paletes apoiados nas longarinas" },
 ];
 
 export const questions: Question[] = [

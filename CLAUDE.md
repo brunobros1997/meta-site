@@ -6,8 +6,8 @@ Contexto para as sessões do Claude Code neste repositório (usadas pelo Antonio
 
 Site da **Meta Porta Pallet** (antes Otimiza Porta Pallet), empresa de soluções de armazenagem: porta
 pallets, mini porta pallets, mezaninos e projetos. O objetivo do site é gerar pedidos de orçamento
-pelo WhatsApp. Não há backend, banco de dados nem variáveis de ambiente: o formulário só monta a
-mensagem e abre o WhatsApp.
+pelo WhatsApp. Não há backend, banco de dados nem variáveis de ambiente: não há formulário, e
+todo contato é um link que abre o WhatsApp com a mensagem pronta (`src/lib/whatsapp.ts`).
 
 Escreva tudo em **português do Brasil**: textos do site, commits, pull requests, comentários e
 documentação.
@@ -53,7 +53,8 @@ Rode `bun run check` antes de commitar.
 | Cabeçalho, rodapé, seção, foto, aviso de cookies           | `src/components/layout`      |
 | Seções das páginas                                         | `src/components/sections`    |
 | Simuladores e pedidos rápidos                              | `src/components/interactive` |
-| Formulário, botão de orçamento, link do WhatsApp           | `src/components/contact`     |
+| Link do WhatsApp e faixa final das páginas                 | `src/components/contact`     |
+| Desenhos técnicos da página Projetos (SVG embutido)        | `src/assets/drawings`        |
 | Logo (rodapé) e versão para o cabeçalho                    | `src/assets/brand`           |
 | Cores, fontes e raios do tema                              | `src/styles/tokens.css`      |
 | WhatsApp, SEO, rastreamento, blog                          | `src/lib`                    |
@@ -79,8 +80,9 @@ códigos de anúncios e foto real de mezanino**. Nunca invente esses dados nem c
 pareçam reais. Campo vazio em `src/config/site.ts` fica oculto. O WhatsApp atual é provisório.
 
 As fotos de porta pallet e mini são de obras do Bruno, com uso autorizado (informado por ele em
-27/12/2026). As imagens do mezanino e de projetos são ilustrativas e devem
-manter esse aviso.
+27/12/2026). As imagens do mezanino são ilustrativas e devem manter esse aviso. Os
+desenhos da página Projetos usam medidas de exemplo, também avisadas na página. As fotos de obras e
+das galerias não levam legenda, a pedido do Bruno: a descrição vai só no `alt`.
 
 ## Deploy
 

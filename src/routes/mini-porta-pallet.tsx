@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 
-import { QuoteForm } from "@/components/contact/quote-form";
+import { Closing } from "@/components/contact/closing";
 import { QuickOrder } from "@/components/interactive/quick-order";
 import { PageLayout } from "@/components/layout/page-layout";
 import { Heading, ItemList, Section } from "@/components/layout/section";
@@ -90,9 +90,10 @@ function MiniPortaPalletPage() {
       </Parts>
       <Gallery title="Do depósito à loja" items={gallery} />
       <Faq items={questions} />
-      <QuoteForm
+      <Closing
+        product="Mini Porta Pallet"
         title="Peça o orçamento do seu mini porta pallet"
-        text="Informe seu contato e, se puder, as medidas do espaço."
+        text="Diga o que vai guardar e, se puder, as medidas do espaço."
       />
     </PageLayout>
   );

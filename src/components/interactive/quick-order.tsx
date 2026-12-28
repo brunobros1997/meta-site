@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { QuoteButton } from "@/components/contact/quote-button";
-import { Arrow, Heading, Section } from "@/components/layout/section";
+import { WhatsAppLink } from "@/components/contact/whatsapp-link";
+import { Heading, Section } from "@/components/layout/section";
 
 const options = [
   "Caixas",
@@ -12,7 +12,7 @@ const options = [
   "Itens volumosos",
 ];
 
-/** Escolha do que será guardado no mini porta pallet; já preenche o formulário. */
+/** Escolha do que será guardado no mini porta pallet; já entra na mensagem do WhatsApp. */
 export function QuickOrder() {
   const [chosen, setChosen] = useState<string[]>([]);
   const toggle = (option: string) =>
@@ -25,7 +25,7 @@ export function QuickOrder() {
         <Heading
           eyebrow="PEDIDO RÁPIDO"
           title="O que você vai guardar?"
-          text="Marque uma ou mais opções e o formulário já vai preenchido."
+          text="Marque uma ou mais opções e a mensagem já sai pronta."
         />
         <div>
           <div className="chips">
@@ -41,12 +41,12 @@ export function QuickOrder() {
               </button>
             ))}
           </div>
-          <QuoteButton
+          <WhatsAppLink
             product="Mini Porta Pallet"
-            details={chosen.length ? `Vou guardar: ${chosen.join(", ")}` : ""}
+            details={chosen.length ? [`Vou guardar: ${chosen.join(", ")}`] : []}
           >
-            Continuar pedido <Arrow />
-          </QuoteButton>
+            Enviar pelo WhatsApp
+          </WhatsAppLink>
         </div>
       </div>
     </Section>
