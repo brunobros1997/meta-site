@@ -49,6 +49,8 @@ export function WhatsAppLink({
     if (reference)
       event.currentTarget.href =
         buildWhatsAppUrl(siteConfig.whatsappNumber, message + reference) ?? "";
+    // O segundo clique de um clique duplo não conta como outro contato.
+    if (event.detail > 1) return;
     track("whatsapp_click", { ...(product ? { produto: product } : {}), ...trackParams });
   }
 
@@ -60,6 +62,10 @@ export function WhatsAppLink({
       rel="noopener noreferrer"
       aria-label={label}
       onClick={handleClick}
+      onAuxClick={(event) => {
+        // Botão do meio do mouse: também abre o link.
+        if (event.button === 1) handleClick(event);
+      }}
     >
       {icon && <WhatsAppIcon />}
       {children}

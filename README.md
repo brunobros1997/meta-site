@@ -97,8 +97,10 @@ O artigo entra no site no próximo deploy.
 **Trocar WhatsApp, e-mail, CNPJ ou região.** Edite `src/config/site.ts`. Campo vazio fica oculto.
 
 **Ligar Google Analytics, Google Ads ou Meta Pixel.** Preencha `trackingConfig` em
-`src/config/site.ts`. Com algum código preenchido, o aviso de cookies aparece sozinho e nada carrega
-antes do aceite. Eventos: `page_view` e `whatsapp_click` (o contato, contado como
+`src/config/site.ts`. Com algum código preenchido, o aviso de cookies aparece sozinho. As tags do Google
+carregam em toda visita com o consentimento negado (Consent Mode v2) e passam a gravar cookies só depois
+do aceite; o Meta Pixel só carrega depois do aceite. Cada clique em um link de WhatsApp envia uma
+conversão ao Google Ads. Eventos: `page_view` e `whatsapp_click` (o contato, contado como
 conversão), os dois com a página e as UTMs do anúncio.
 
 **Mostrar parceiros no rodapé.** Coloque os logos em `public/parceiros` e preencha `partners`.

@@ -76,7 +76,8 @@ Convenções:
 ## Dados que ainda faltam
 
 O Bruno ainda não passou: **CNPJ, cidade e região, ficha técnica (capacidades e medidas), parceiros,
-códigos de anúncios e foto real de mezanino**. Nunca invente esses dados nem coloque exemplos que
+códigos do Google Analytics e do Meta Pixel (o do Google Ads já está em uso) e foto real de
+mezanino**. Nunca invente esses dados nem coloque exemplos que
 pareçam reais. Campo vazio em `src/config/site.ts` fica oculto. O WhatsApp atual é provisório.
 
 As fotos de porta pallet e mini são de obras do Bruno, com uso autorizado (informado por ele em

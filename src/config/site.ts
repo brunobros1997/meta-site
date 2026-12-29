@@ -36,8 +36,8 @@ export const trackingConfig = {
   /** Google Analytics 4, ex.: G-XXXXXXXXXX */
   ga4Id: "",
   /** Google Ads: ID da conversão (AW-...) e rótulo da conversão. */
-  adsId: "",
-  adsLabel: "",
+  adsId: "AW-18661061163",
+  adsLabel: "ReaBCM7QptcdEKvkpMJF",
   /** Meta Pixel (só números) */
   metaPixelId: "",
 };

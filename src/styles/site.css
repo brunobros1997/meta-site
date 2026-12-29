@@ -742,24 +742,48 @@ textarea {
   max-height: 78vh;
   object-fit: contain;
 }
+/* Baixo no celular e à direita no computador, para não cobrir o botão da abertura. */
 .cookies {
   position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
   z-index: 40;
   max-width: 460px;
-  padding: 18px;
+  padding: 10px 12px 12px;
   border: 1px solid var(--industrial-line);
   border-radius: 4px;
   background: var(--industrial-deep);
   color: #fff;
 }
+.cookies p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.cookies .btn {
+  min-height: 44px;
+}
+.cookies .recusar {
+  background: transparent;
+  border: 1px solid #ffffff66;
+}
 .cookies div {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 8px;
+}
+@media (min-width: 960px) {
+  .cookies {
+    left: auto;
+    right: 26px;
+    bottom: 104px;
+    width: 380px;
+    padding: 18px;
+  }
+  .cookies p {
+    font-size: 16px;
+  }
 }
 @media (max-width: 380px) {
   .lead {

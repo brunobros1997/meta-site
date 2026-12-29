@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 
 import {
+  answerConsent,
   getConsent,
   hasTracking,
-  loadTracking,
   rememberUtm,
-  saveConsent,
+  startTracking,
   track,
 } from "@/lib/tracking";
 
@@ -18,9 +18,8 @@ export function Tracking() {
   useEffect(() => {
     rememberUtm();
     if (!hasTracking) return;
-    const consent = getConsent();
-    if (consent === "sim") loadTracking();
-    setAsking(consent === null);
+    startTracking();
+    setAsking(getConsent() === null);
   }, []);
 
   useEffect(() => {
@@ -28,20 +27,16 @@ export function Tracking() {
   }, [pathname]);
 
   function answer(value: "sim" | "nao") {
-    saveConsent(value);
+    answerConsent(value);
     setAsking(false);
-    if (value === "sim") {
-      loadTracking();
-      track("page_view");
-    }
   }
 
   if (!asking) return null;
   return (
     <div className="cookies" role="region" aria-label="Aviso de cookies">
-      <p>Usamos cookies para medir visitas e anúncios. Você aceita?</p>
+      <p>Usamos cookies para medir visitas e anúncios.</p>
       <div>
-        <button type="button" className="btn ghost" onClick={() => answer("nao")}>
+        <button type="button" className="btn recusar" onClick={() => answer("nao")}>
           Recusar
         </button>
         <button type="button" className="btn" onClick={() => answer("sim")}>

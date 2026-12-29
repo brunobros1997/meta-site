@@ -66,10 +66,6 @@ export function getConsent(): Consent {
   const value = read("localStorage", CONSENT_KEY);
   return value === "sim" || value === "nao" ? value : null;
 }
-export function saveConsent(value: "sim" | "nao") {
-  write("localStorage", CONSENT_KEY, value);
-}
-
 function addScript(src: string) {
   const script = document.createElement("script");
   script.async = true;
@@ -77,45 +73,79 @@ function addScript(src: string) {
   document.head.appendChild(script);
 }
 
-let loaded = false;
+/** Os quatro sinais do Consent Mode v2 do Google. */
+function consentSignals(status: "granted" | "denied") {
+  return {
+    ad_storage: status,
+    ad_user_data: status,
+    ad_personalization: status,
+    analytics_storage: status,
+  };
+}
 
-/** Carrega os códigos configurados. Só é chamado depois do aceite dos cookies. */
-export function loadTracking() {
-  if (loaded || !hasTracking) return;
-  loaded = true;
-  const { gtmId, ga4Id, adsId, metaPixelId } = trackingConfig;
+let googleLoaded = false;
+
+/**
+ * Carrega as tags do Google em toda visita, com o consentimento negado por padrão: sem o aceite, elas
+ * não gravam cookies. A ordem importa: consentimento, depois `config`, depois o script.
+ */
+function loadGoogle() {
+  const { gtmId, ga4Id, adsId } = trackingConfig;
+  if (googleLoaded || !(gtmId || ga4Id || adsId)) return;
+  googleLoaded = true;
+
   const layer = (window.dataLayer ??= []);
+  const gtag = (window.gtag = function gtag() {
+    // O gtag exige o objeto `arguments`, não um array.
+    // eslint-disable-next-line prefer-rest-params
+    layer.push(arguments);
+  } as (...args: unknown[]) => void);
+
+  gtag("consent", "default", consentSignals("denied"));
+  if (getConsent() === "sim") gtag("consent", "update", consentSignals("granted"));
 
   if (gtmId) {
     layer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     addScript(`https://www.googletagmanager.com/gtm.js?id=${gtmId}`);
     return;
   }
-  if (ga4Id || adsId) {
-    window.gtag = function gtag() {
-      // O gtag exige o objeto `arguments`, não um array.
-      // eslint-disable-next-line prefer-rest-params
-      layer.push(arguments);
-    };
-    window.gtag("js", new Date());
-    if (ga4Id) window.gtag("config", ga4Id, { send_page_view: false });
-    if (adsId) window.gtag("config", adsId);
-    addScript(`https://www.googletagmanager.com/gtag/js?id=${ga4Id || adsId}`);
-  }
-  if (metaPixelId) {
-    const queue: unknown[][] = [];
-    const fbq = Object.assign(
-      (...args: unknown[]) => {
-        const pixel = fbq as unknown as { callMethod?: (...a: unknown[]) => void };
-        if (pixel.callMethod) pixel.callMethod(...args);
-        else queue.push(args);
-      },
-      { queue, loaded: true, version: "2.0" },
-    );
-    window.fbq = fbq;
-    fbq("init", metaPixelId);
-    addScript("https://connect.facebook.net/en_US/fbevents.js");
-  }
+  gtag("js", new Date());
+  // A visita é enviada por `track("page_view")`, também nas trocas de página.
+  for (const id of [ga4Id, adsId]) if (id) gtag("config", id, { send_page_view: false });
+  addScript(`https://www.googletagmanager.com/gtag/js?id=${ga4Id || adsId}`);
+}
+
+/** O Pixel da Meta não tem modo de consentimento: só é carregado depois do aceite. */
+function loadPixel() {
+  const { gtmId, metaPixelId } = trackingConfig;
+  if (window.fbq || gtmId || !metaPixelId) return;
+  const queue: unknown[][] = [];
+  const fbq = Object.assign(
+    (...args: unknown[]) => {
+      const pixel = fbq as unknown as { callMethod?: (...a: unknown[]) => void };
+      if (pixel.callMethod) pixel.callMethod(...args);
+      else queue.push(args);
+    },
+    { queue, loaded: true, version: "2.0" },
+  );
+  window.fbq = fbq;
+  fbq("init", metaPixelId);
+  addScript("https://connect.facebook.net/en_US/fbevents.js");
+}
+
+/** Chamado uma vez, na abertura do site. */
+export function startTracking() {
+  loadGoogle();
+  if (getConsent() === "sim") loadPixel();
+}
+
+/** Guarda a resposta do aviso de cookies e avisa as tags. */
+export function answerConsent(value: "sim" | "nao") {
+  write("localStorage", CONSENT_KEY, value);
+  if (value === "nao") return; // O padrão já é negado.
+  window.gtag?.("consent", "update", consentSignals("granted"));
+  loadPixel();
+  window.fbq?.("track", "PageView");
 }
 
 const PIXEL_EVENTS: Record<string, string> = {
@@ -129,8 +159,8 @@ export function track(event: string, params: Params = {}) {
   if (trackingConfig.gtmId || !window.gtag) (window.dataLayer ??= []).push({ event, ...data });
   else window.gtag("event", event, data);
 
-  const { adsId, adsLabel } = trackingConfig;
-  if (window.gtag && adsId && adsLabel && event === "whatsapp_click")
+  const { gtmId, adsId, adsLabel } = trackingConfig;
+  if (window.gtag && !gtmId && adsId && adsLabel && event === "whatsapp_click")
     window.gtag("event", "conversion", { send_to: `${adsId}/${adsLabel}` });
 
   const pixelEvent = PIXEL_EVENTS[event];
