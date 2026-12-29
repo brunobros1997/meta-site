@@ -2,11 +2,11 @@ import { Link } from "@tanstack/react-router";
 
 import logo from "@/assets/brand/logo.svg";
 import { WhatsAppLink } from "@/components/contact/whatsapp-link";
-import { siteConfig } from "@/config/site";
+import { region, siteConfig } from "@/config/site";
 import { navLinks } from "@/content/navigation";
 
 export function SiteFooter() {
-  const { name, whatsappLabel, email, cnpj, region, partners } = siteConfig;
+  const { name, whatsappLabel, email, cnpj, partners } = siteConfig;
   return (
     <footer className="site-footer">
       {partners.length > 0 && (
@@ -55,8 +55,20 @@ export function SiteFooter() {
         <div className="fale">
           <WhatsAppLink className="link">{whatsappLabel}</WhatsAppLink>
           {email && <a href={`mailto:${email}`}>{email}</a>}
-          {region && <p>{region}</p>}
-          {cnpj && <p>CNPJ {cnpj}</p>}
+          {region && (
+            <p className="atende">
+              <b>Área de atendimento:</b> {region}.
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="wrap">
+        <div className="legal">
+          <span>
+            {name}
+            {cnpj && `, CNPJ ${cnpj}`}
+          </span>
+          <Link to="/politica-de-privacidade/">Política de privacidade</Link>
         </div>
       </div>
     </footer>

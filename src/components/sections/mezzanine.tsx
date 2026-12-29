@@ -45,7 +45,7 @@ export function Mezzanine() {
         </div>
         <div>
           <Heading
-            eyebrow="MEZANINO EM PORTA PALLET"
+            eyebrow="Mezanino em porta pallet"
             title="Seu porta pallet pode ganhar um segundo andar."
             text="O piso encaixa na estrutura do próprio porta pallet e cobre os corredores. Quem sustenta o andar de cima são os mesmos montantes e longarinas que guardam a sua carga."
           />

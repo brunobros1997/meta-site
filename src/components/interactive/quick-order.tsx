@@ -23,7 +23,7 @@ export function QuickOrder() {
     <Section tone="soft">
       <div className="split mid">
         <Heading
-          eyebrow="PEDIDO RÁPIDO"
+          eyebrow="Pedido rápido"
           title="O que você vai guardar?"
           text="Marque uma ou mais opções e a mensagem já sai pronta."
         />

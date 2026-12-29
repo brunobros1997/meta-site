@@ -1,11 +1,15 @@
+import { MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { WhatsAppLink } from "@/components/contact/whatsapp-link";
+import { region } from "@/config/site";
 import { getHeroCrop, getPhoto, type PhotoName } from "@/content/images";
 
 type Props = {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
+  /** Frase de apoio, logo abaixo do título. */
+  subtitle?: string;
   text: string;
   cta: string;
   product?: string | undefined;
@@ -35,12 +39,19 @@ export function Hero(props: Props) {
       </picture>
       <div className="wrap">
         <div className="copy">
-          <p className="eyebrow">{props.eyebrow}</p>
-          <h1>{props.title}</h1>
+          {props.eyebrow && <p className="eyebrow">{props.eyebrow}</p>}
+          <h1 className={props.subtitle ? "longo" : undefined}>{props.title}</h1>
+          {props.subtitle && <p className="frase">{props.subtitle}</p>}
           <p className="lead">{props.text}</p>
           <div className="actions">
             <WhatsAppLink product={props.product}>{props.cta}</WhatsAppLink>
           </div>
+          {region && (
+            <p className="regiao">
+              <MapPin aria-hidden="true" />
+              <span>Atendemos {region}.</span>
+            </p>
+          )}
         </div>
       </div>
     </section>

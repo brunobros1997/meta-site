@@ -7,6 +7,7 @@ import { Heading, ItemList, Section } from "@/components/layout/section";
 import { Faq } from "@/components/sections/faq";
 import { Gallery } from "@/components/sections/gallery";
 import { Hero } from "@/components/sections/hero";
+import { Specs } from "@/components/sections/highlights";
 import { Parts } from "@/components/sections/parts";
 import {
   audiences,
@@ -16,6 +17,7 @@ import {
   questions,
   seo,
 } from "@/content/mini-porta-pallet";
+import { miniPortaPalletSpecs } from "@/content/specs";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/mini-porta-pallet")({
@@ -27,26 +29,23 @@ function MiniPortaPalletPage() {
   return (
     <PageLayout product="Mini Porta Pallet">
       <Hero
-        eyebrow="MINI PORTA PALLET"
-        title={
-          <>
-            Pare de comprar o que <span>já tem no estoque.</span>
-          </>
-        }
+        title="Mini porta pallet em Goiânia e região para organizar seu estoque"
+        subtitle="Pare de comprar o que já tem no estoque."
         text="No mini porta pallet, cada item tem lugar certo e fica à vista. Sua equipe acha, separa e repõe com as mãos, sem empilhadeira."
         cta="Organizar meu estoque"
         product="Mini Porta Pallet"
         photo="mini-porta-pallet-caixas"
         position="40% 55%"
       />
+      <Specs items={miniPortaPalletSpecs} />
       <QuickOrder />
       <Section>
-        <Heading eyebrow="PARA QUEM É" title="Feito para quem separa item por item" />
+        <Heading eyebrow="Para quem é" title="Feito para quem separa item por item" />
         <ItemList items={audiences} columns />
       </Section>
       <Section tone="dark">
         <div className="lado">
-          <Heading eyebrow="NA PRÁTICA" title="O que melhora na rotina" />
+          <Heading eyebrow="Na prática" title="O que melhora na rotina" />
           <ItemList items={benefits} />
         </div>
       </Section>

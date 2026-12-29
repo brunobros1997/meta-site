@@ -43,23 +43,24 @@ Rode `bun run check` antes de commitar.
 
 ## Onde fica cada coisa
 
-| O quê                                                      | Onde                         |
-| ---------------------------------------------------------- | ---------------------------- |
-| Dados da empresa, domínio, parceiros e códigos de anúncios | `src/config/site.ts`         |
-| Textos de cada página, segmentos e menu                    | `src/content`                |
-| Artigos do blog (como publicar: README)                    | `src/content/blog`           |
-| Lista de fotos e medidas                                   | `src/content/images.ts`      |
-| Páginas e SEO de cada uma                                  | `src/routes`                 |
-| Cabeçalho, rodapé, seção, foto, aviso de cookies           | `src/components/layout`      |
-| Seções das páginas                                         | `src/components/sections`    |
-| Simuladores e pedidos rápidos                              | `src/components/interactive` |
-| Link do WhatsApp e faixa final das páginas                 | `src/components/contact`     |
-| Desenhos técnicos da página Projetos (SVG embutido)        | `src/assets/drawings`        |
-| Logo (rodapé) e versão para o cabeçalho                    | `src/assets/brand`           |
-| Cores, fontes e raios do tema                              | `src/styles/tokens.css`      |
-| WhatsApp, SEO, rastreamento, blog                          | `src/lib`                    |
-| Testes                                                     | `src/test`                   |
-| Copiados como estão (.htaccess, 404, robots, favicon)      | `public`                     |
+| O quê                                                      | Onde                                                           |
+| ---------------------------------------------------------- | -------------------------------------------------------------- |
+| Dados da empresa, domínio, parceiros e códigos de anúncios | `src/config/site.ts`                                           |
+| Textos de cada página, segmentos e menu                    | `src/content`                                                  |
+| Artigos do blog (como publicar: README)                    | `src/content/blog`                                             |
+| Lista de fotos e medidas                                   | `src/content/images.ts`                                        |
+| Páginas e SEO de cada uma                                  | `src/routes`                                                   |
+| Cabeçalho, rodapé, seção, foto, aviso de cookies           | `src/components/layout`                                        |
+| Seções das páginas                                         | `src/components/sections`                                      |
+| Simuladores e pedidos rápidos                              | `src/components/interactive`                                   |
+| Link do WhatsApp e faixa final das páginas                 | `src/components/contact`                                       |
+| Desenhos técnicos da página Projetos (SVG embutido)        | `src/assets/drawings`                                          |
+| Logo (rodapé) e versão para o cabeçalho                    | `src/assets/brand`                                             |
+| Cores, fontes e raios do tema                              | `src/styles/tokens.css`                                        |
+| Visual (cinza-aço, painéis, balão) e animações             | `src/styles/visual.css`, `movimento.css` e `src/lib/motion.ts` |
+| WhatsApp, SEO, rastreamento, blog                          | `src/lib`                                                      |
+| Testes                                                     | `src/test`                                                     |
+| Copiados como estão (.htaccess, 404, robots, favicon)      | `public`                                                       |
 
 `src/routeTree.gen.ts` é gerado pelo TanStack Router: não edite à mão.
 
@@ -75,10 +76,16 @@ Convenções:
 
 ## Dados que ainda faltam
 
-O Bruno ainda não passou: **CNPJ, cidade e região, ficha técnica (capacidades e medidas), parceiros,
-códigos do Google Analytics e do Meta Pixel (o do Google Ads já está em uso) e foto real de
-mezanino**. Nunca invente esses dados nem coloque exemplos que
-pareçam reais. Campo vazio em `src/config/site.ts` fica oculto. O WhatsApp atual é provisório.
+O Bruno ainda não passou: **CNPJ e razão social, parceiros, códigos do Google Analytics e do Meta Pixel
+(o do Google Ads já está em uso) e foto real de mezanino**. Nunca invente esses dados nem coloque
+exemplos que pareçam reais. Campo vazio em `src/config/site.ts` fica oculto. O WhatsApp atual é
+provisório.
+
+As medidas do balão de cada produto (`src/content/specs.ts`) e as cidades atendidas foram informadas por
+ele em 29/12/2026, assim como a origem das estruturas: novas e direto da fábrica.
+
+A política de privacidade (`src/routes/politica-de-privacidade.tsx`) descreve o que o site faz. Ao mudar
+medição, cookies ou formas de contato, atualize o texto e a data.
 
 As fotos de porta pallet e mini são de obras do Bruno, com uso autorizado (informado por ele em
 27/12/2026). As imagens do mezanino são ilustrativas e devem manter esse aviso. Os

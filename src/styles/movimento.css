@@ -1,0 +1,253 @@
+/*
+ * Animações do site Meta Porta Pallet. Regras: rápido (até 0,6s), curto (poucos pixels), uma vez só,
+ * nada piscando ou girando. As marcações data-* vêm de src/lib/motion.ts.
+ */
+:root {
+  --ease-settle: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* Cabeçalho: já é fixo; agora encolhe um pouco e marca a página atual com uma linha. */
+.top {
+  --tuck: 10px;
+  top: calc(var(--tuck) * -1);
+  transition: box-shadow 0.25s;
+}
+.top[data-scrolled] {
+  box-shadow: 0 10px 24px -14px oklch(0 0 0 / 0.55);
+}
+.top > .wrap {
+  transition: transform 0.25s var(--ease-settle);
+}
+.top[data-scrolled] > .wrap {
+  transform: translateY(calc(var(--tuck) / 2));
+}
+@media (width >= 960px) {
+  .top {
+    --tuck: 14px;
+  }
+  .main-nav a {
+    position: relative;
+  }
+  .main-nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--primary-on-dark);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease-settle);
+  }
+  .main-nav a:hover::after,
+  .main-nav a[aria-current]::after {
+    transform: none;
+  }
+}
+
+/* Botões, links com seta e opções. */
+.btn {
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+.btn:active,
+.float:active {
+  transform: scale(0.98);
+}
+.chip,
+.troca button,
+.setas button {
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+:is(.btn, .mais, .prod b, .post b) > span {
+  display: inline-block;
+  transition: transform 0.2s var(--ease-settle);
+}
+:is(.btn, .mais):hover > span,
+:is(.prod, .post a):hover b > span {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Abertura da página ---------- */
+  @keyframes texto-entra {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes foto-assenta {
+    from {
+      transform: scale(1.04);
+    }
+  }
+  @keyframes traco {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .hero .copy > *,
+  .cab .wrap > *,
+  .prancha-topo > * {
+    animation: texto-entra 0.5s var(--ease-settle) backwards;
+  }
+  :is(.hero .copy, .cab .wrap, .prancha-topo) > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  :is(.hero .copy, .cab .wrap) > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  :is(.hero .copy, .cab .wrap) > :nth-child(4) {
+    animation-delay: 0.21s;
+  }
+  /* O título só desliza, sem sumir: é o que o visitante lê primeiro. */
+  @keyframes titulo-entra {
+    from {
+      transform: translateY(14px);
+    }
+  }
+  :is(.hero .copy, .cab .wrap, .prancha-topo) > h1 {
+    animation-name: titulo-entra;
+  }
+  .hero {
+    overflow: clip;
+  }
+  .hero .bg {
+    animation: foto-assenta 1.2s var(--ease-settle) backwards;
+  }
+  /* Projetos: o corte do galpão é "desenhado" da esquerda para a direita. */
+  .corte svg {
+    animation: traco 1s 0.15s cubic-bezier(0.4, 0.1, 0.3, 1) backwards;
+  }
+
+  /* ---------- Menu do celular, aviso de cookies e trocas ---------- */
+  @media (width < 960px) {
+    .main-nav.open {
+      animation: menu-abre 0.25s var(--ease-settle);
+    }
+  }
+  @keyframes menu-abre {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+  .cookies {
+    animation: texto-entra 0.4s 0.3s var(--ease-settle) backwards;
+  }
+  .folha > div:not([hidden]) {
+    animation: aparece 0.35s ease-out;
+  }
+  .rack svg > g:nth-of-type(n + 2) {
+    animation: nivel-desce 0.35s var(--ease-settle);
+  }
+  @keyframes aparece {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes nivel-desce {
+    from {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+  }
+
+  /* Perguntas e segmentos: abrem e fecham deslizando (navegadores sem suporte abrem direto). */
+  @supports selector(::details-content) {
+    .faq details {
+      interpolate-size: allow-keywords;
+    }
+    .faq details::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        height 0.3s var(--ease-settle),
+        opacity 0.25s,
+        content-visibility 0.3s allow-discrete;
+    }
+    .faq details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+
+  /* ---------- Elementos que aparecem ao rolar ---------- */
+  [data-reveal="fade"] {
+    transition:
+      opacity 0.5s var(--ease-settle),
+      transform 0.5s var(--ease-settle);
+    transition-delay: calc(var(--order, 0) * 0.08s);
+  }
+  [data-reveal="fade"][data-reveal-state="pending"] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  /* Fotos: descobertas de baixo para cima, como uma carga subindo até o nível. */
+  [data-reveal="media"] img {
+    clip-path: inset(0);
+    transition:
+      clip-path 0.6s var(--ease-settle) calc(var(--order, 0) * 0.08s),
+      opacity 0.4s calc(var(--order, 0) * 0.08s),
+      transform 0.4s;
+  }
+  [data-reveal="media"][data-reveal-state="pending"] img {
+    opacity: 0;
+    clip-path: inset(35% 0 0);
+  }
+
+  /* ---------- Movimento ligado à rolagem ---------- */
+
+  /* Diferenciais: a linha de cada item vai ficando laranja conforme a página rola. */
+  .lista {
+    --filled: clamp(0, (var(--progress, 1) - 0.26) * 2.4, 1);
+  }
+  .lista li,
+  .sec-dark .lista li {
+    position: relative;
+    border-top-color: transparent;
+  }
+  .lista li::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background:
+      linear-gradient(var(--primary-on-dark), var(--primary-on-dark)) no-repeat left /
+        calc(clamp(0, var(--filled) * 4 - var(--step, 0), 1) * 100%) 100%,
+      var(--line, var(--industrial-line));
+  }
+  .lista li:nth-child(2) {
+    --step: 1;
+  }
+  .lista li:nth-child(3) {
+    --step: 2;
+  }
+  .lista li:nth-child(4) {
+    --step: 3;
+  }
+
+  /* Fotos que andam um pouco mais devagar que a página. */
+  .pic:not(.plana) {
+    overflow: hidden;
+    border-radius: 3px;
+  }
+  .pic:not(.plana) img {
+    scale: 1.1;
+    translate: 0 calc((var(--progress, 0.5) - 0.5) * 44px);
+  }
+  @media (width >= 960px) {
+    .hero .bg {
+      top: -6%;
+      height: 112%;
+      translate: 0 calc((var(--progress, 0.5) - 0.5) * 60px);
+    }
+  }
+}

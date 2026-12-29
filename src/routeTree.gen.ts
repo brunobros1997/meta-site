@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MiniPortaPalletRouteImport } from './routes/mini-porta-pallet'
+import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
 import { Route as PortaPalletRouteImport } from './routes/porta-pallet'
 import { Route as ProjetosRouteImport } from './routes/projetos'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const MiniPortaPalletRoute = MiniPortaPalletRouteImport.update({
   id: '/mini-porta-pallet',
   path: '/mini-porta-pallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
+  id: '/politica-de-privacidade',
+  path: '/politica-de-privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortaPalletRoute = PortaPalletRouteImport.update({
@@ -50,6 +56,7 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/mini-porta-pallet': typeof MiniPortaPalletRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/porta-pallet': typeof PortaPalletRoute
   '/projetos': typeof ProjetosRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/mini-porta-pallet': typeof MiniPortaPalletRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/porta-pallet': typeof PortaPalletRoute
   '/projetos': typeof ProjetosRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/mini-porta-pallet': typeof MiniPortaPalletRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/porta-pallet': typeof PortaPalletRoute
   '/projetos': typeof ProjetosRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/mini-porta-pallet'
+    | '/politica-de-privacidade'
     | '/porta-pallet'
     | '/projetos'
     | '/blog/$slug'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/mini-porta-pallet'
+    | '/politica-de-privacidade'
     | '/porta-pallet'
     | '/projetos'
     | '/blog/$slug'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/mini-porta-pallet'
+    | '/politica-de-privacidade'
     | '/porta-pallet'
     | '/projetos'
     | '/blog/$slug'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MiniPortaPalletRoute: typeof MiniPortaPalletRoute
+  PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
   PortaPalletRoute: typeof PortaPalletRoute
   ProjetosRoute: typeof ProjetosRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/mini-porta-pallet'
       fullPath: '/mini-porta-pallet'
       preLoaderRoute: typeof MiniPortaPalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-de-privacidade': {
+      id: '/politica-de-privacidade'
+      path: '/politica-de-privacidade'
+      fullPath: '/politica-de-privacidade'
+      preLoaderRoute: typeof PoliticaDePrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/porta-pallet': {
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MiniPortaPalletRoute: MiniPortaPalletRoute,
+  PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
   PortaPalletRoute: PortaPalletRoute,
   ProjetosRoute: ProjetosRoute,
   BlogSlugRoute: BlogSlugRoute,

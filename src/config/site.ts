@@ -20,11 +20,14 @@ export const siteConfig = {
   whatsappLabel: "(62) 99329-4009",
   email: "metaportapallet@gmail.com",
   cnpj: "",
-  /** Cidade e região atendida, ex.: "Cidade/UF e região". */
-  region: "",
+  /** Cidades atendidas. Aparecem na abertura das páginas, no rodapé e nos dados para o Google. */
+  cities: ["Goiânia", "Aparecida de Goiânia", "Senador Canedo", "Anápolis", "Brasília"],
   /** A faixa "Nossos parceiros" só aparece quando houver itens aqui. */
   partners: [] as Partner[],
 };
+
+/** As cidades em uma frase: "Goiânia, Anápolis e Brasília". Vazio esconde a área de atendimento. */
+export const region = new Intl.ListFormat("pt-BR").format(siteConfig.cities);
 
 /**
  * Códigos de medição e anúncios. Com tudo vazio, nenhum script é carregado e o aviso de cookies não

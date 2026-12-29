@@ -39,7 +39,7 @@ export function OrderBuilder() {
     <Section tone="dark">
       <div className="split">
         <Heading
-          eyebrow="MONTE SEU PEDIDO"
+          eyebrow="Monte seu pedido"
           title="Passe o que souber. O resto a gente levanta com você."
           text="As respostas já vão prontas na mensagem."
         />

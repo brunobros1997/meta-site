@@ -62,6 +62,16 @@ describe("Google Ads com Consent Mode v2", () => {
     expect(commands().filter(([, action]) => action === "update")).toHaveLength(0);
   });
 
+  it("volta a negar quando a pessoa pede para mudar a escolha", async () => {
+    const { answerConsent, getConsent, reopenConsent, startTracking } =
+      await import("@/lib/tracking");
+    startTracking();
+    answerConsent("sim");
+    reopenConsent();
+    expect(commands().at(-1)).toEqual(["consent", "update", DENIED]);
+    expect(getConsent()).toBeNull();
+  });
+
   it("envia uma conversão por clique no WhatsApp", async () => {
     const { startTracking } = await import("@/lib/tracking");
     const { WhatsAppLink } = await import("@/components/contact/whatsapp-link");

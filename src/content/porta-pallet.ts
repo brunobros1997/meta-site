@@ -5,9 +5,9 @@ import type { GalleryItem } from "@/components/sections/gallery";
 import type { PhotoName } from "./images";
 
 export const seo = {
-  title: "Porta Pallet para galpões | Meta Porta Pallet",
+  title: "Porta Pallet em Goiânia e região | Meta Porta Pallet",
   description:
-    "Porta pallet para guardar mais paletes no mesmo piso, com acesso direto a cada um. Inclui opção de mezanino na própria estrutura. Peça um orçamento.",
+    "Porta pallet novo, direto da fábrica, sob medida para o seu galpão em Goiânia e região. De 2 a 12 m de altura, até 3.500 kg por par de longarinas.",
 };
 
 export const benefits: Item[] = [
@@ -61,6 +61,10 @@ export const gallery: GalleryItem[] = [
 ];
 
 export const questions: Question[] = [
+  {
+    question: "A estrutura é nova ou usada?",
+    answer: "Nova. As estruturas vêm direto da fábrica.",
+  },
   {
     question: "Quanto custa um porta pallet?",
     answer:

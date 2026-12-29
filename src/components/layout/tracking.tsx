@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 
 import {
+  CONSENT_REOPENED,
   answerConsent,
   getConsent,
   hasTracking,
@@ -20,6 +21,9 @@ export function Tracking() {
     if (!hasTracking) return;
     startTracking();
     setAsking(getConsent() === null);
+    const ask = () => setAsking(true);
+    window.addEventListener(CONSENT_REOPENED, ask);
+    return () => window.removeEventListener(CONSENT_REOPENED, ask);
   }, []);
 
   useEffect(() => {
@@ -34,7 +38,9 @@ export function Tracking() {
   if (!asking) return null;
   return (
     <div className="cookies" role="region" aria-label="Aviso de cookies">
-      <p>Usamos cookies para medir visitas e anúncios.</p>
+      <p>
+        Usamos cookies para medir anúncios. <Link to="/politica-de-privacidade/">Saiba mais</Link>
+      </p>
       <div>
         <button type="button" className="btn recusar" onClick={() => answer("nao")}>
           Recusar

@@ -148,6 +148,19 @@ export function answerConsent(value: "sim" | "nao") {
   window.fbq?.("track", "PageView");
 }
 
+export const CONSENT_REOPENED = "consentimento-reaberto";
+
+/** Apaga a resposta, volta a negar o consentimento e mostra o aviso de novo. */
+export function reopenConsent() {
+  try {
+    window.localStorage.removeItem(CONSENT_KEY);
+  } catch {
+    // Sem armazenamento, não há resposta guardada.
+  }
+  window.gtag?.("consent", "update", consentSignals("denied"));
+  window.dispatchEvent(new Event(CONSENT_REOPENED));
+}
+
 const PIXEL_EVENTS: Record<string, string> = {
   page_view: "PageView",
   whatsapp_click: "Contact",

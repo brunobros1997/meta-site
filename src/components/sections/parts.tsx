@@ -15,7 +15,7 @@ export function Parts({ photo, alt, children }: Props) {
           <Picture name={photo} alt={alt} />
         </figure>
         <div>
-          <Heading eyebrow="INFORMAÇÕES TÉCNICAS" title="Do que é feito" />
+          <Heading eyebrow="Informações técnicas" title="Do que é feito" />
           <ul className="pecas">{children}</ul>
           <p className="fino">
             Capacidade, altura e medidas dependem da sua carga e do seu espaço.

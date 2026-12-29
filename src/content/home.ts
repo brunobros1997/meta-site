@@ -5,7 +5,7 @@ import type { GalleryItem } from "@/components/sections/gallery";
 export const seo = {
   title: "Meta Porta Pallet | Porta pallets, mini porta pallets e mezaninos",
   description:
-    "Porta pallets, mini porta pallets, mezaninos e projetos de armazenagem para aproveitar melhor o seu espaço. Peça um orçamento pelo WhatsApp.",
+    "Porta pallets, mini porta pallets, mezaninos e projetos de armazenagem em Goiânia, Aparecida de Goiânia, Senador Canedo, Anápolis e Brasília.",
 };
 
 export const advantages: Item[] = [

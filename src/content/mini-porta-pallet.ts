@@ -4,9 +4,9 @@ import type { Question } from "@/components/sections/faq";
 import type { GalleryItem } from "@/components/sections/gallery";
 
 export const seo = {
-  title: "Mini Porta Pallet para estoques | Meta Porta Pallet",
+  title: "Mini Porta Pallet em Goiânia e região | Meta Porta Pallet",
   description:
-    "Mini porta pallet para caixas, peças e pequenos volumes, com acesso manual e sem empilhadeira. Cada item no seu lugar. Peça um orçamento.",
+    "Mini porta pallet novo, direto da fábrica, para organizar seu estoque em Goiânia e região. De 1 a 3 m de altura, com forração em madeira ou metal.",
 };
 
 export const audiences: Item[] = [
@@ -33,6 +33,7 @@ export const benefits: Item[] = [
 export const comparison: [string, string, string][] = [
   ["O que guarda", "Caixas, peças, itens avulsos", "Paletes carregados"],
   ["Como acessa", "Com as mãos", "Com empilhadeira"],
+  ["Altura", "1 a 3 m", "2 a 12 m"],
   ["Uso comum", "Lojas, oficinas, separação", "Galpões e centrais"],
 ];
 
@@ -49,13 +50,17 @@ export const gallery: GalleryItem[] = [
 
 export const questions: Question[] = [
   {
+    question: "A estrutura é nova ou usada?",
+    answer: "Nova. As estruturas vêm direto da fábrica.",
+  },
+  {
     question: "Quanto custa?",
     answer: "Depende das medidas, da carga por nível e da quantidade de módulos.",
   },
   {
     question: "Quanto peso aguenta?",
     answer:
-      "Depende da estrutura escolhida. Informe o peso aproximado por nível para que isso entre no orçamento.",
+      "Há versões de 250 kg e de 500 kg. Informe o peso do que vai guardar para indicarmos a certa.",
   },
   {
     question: "Preciso de empilhadeira?",

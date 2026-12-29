@@ -14,6 +14,8 @@ export default defineConfig({
     tanstackStart({
       // As páginas são encontradas pelos links, sempre com barra no final.
       prerender: { enabled: true, crawlLinks: true, autoStaticPathsDiscovery: false },
+      // Link para um trecho da página não é outra página: fica fora do sitemap.
+      pages: [{ path: "/" }, { path: "/porta-pallet/#mezanino", sitemap: { exclude: true } }],
       sitemap: { enabled: true, host: siteConfig.url },
     }),
     viteReact(),

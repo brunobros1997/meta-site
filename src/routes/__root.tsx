@@ -7,7 +7,7 @@ import {
   useRouter,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import {
   StatusPage,
@@ -16,6 +16,7 @@ import {
 } from "@/components/layout/status-page";
 import { Tracking } from "@/components/layout/tracking";
 import { siteConfig } from "@/config/site";
+import { startMotion } from "@/lib/motion";
 import appCss from "@/styles/index.css?url";
 
 export const Route = createRootRoute({
@@ -24,7 +25,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: siteConfig.name },
-      { name: "theme-color", content: "#1c1d1f" },
+      { name: "theme-color", content: "#292b2e" },
       { property: "og:site_name", content: siteConfig.name },
       { property: "og:locale", content: "pt_BR" },
     ],
@@ -41,6 +42,7 @@ export const Route = createRootRoute({
 });
 
 function Root() {
+  useEffect(startMotion, []);
   return (
     <>
       <Outlet />

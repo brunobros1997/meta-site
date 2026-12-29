@@ -15,7 +15,7 @@ export function Architect() {
         </figure>
         <div>
           <Heading
-            eyebrow="PROJETO"
+            eyebrow="Projeto"
             title="Quem desenha o seu estoque é arquiteto"
             text="São mais de 10 anos de experiência em verticalização de estoque aplicados ao seu espaço, à sua carga e à sua rotina."
           />

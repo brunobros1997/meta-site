@@ -24,7 +24,7 @@ function BlogPage() {
     <PageLayout>
       <section className="cab">
         <div className="wrap">
-          <p className="eyebrow">BLOG</p>
+          <p className="eyebrow">Blog</p>
           <h1>
             Armazenagem <span>sem complicação.</span>
           </h1>

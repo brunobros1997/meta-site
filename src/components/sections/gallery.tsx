@@ -8,7 +8,7 @@ export type GalleryItem = { photo: PhotoName; alt: string };
 export function Gallery({ title, items }: { title: string; items: GalleryItem[] }) {
   return (
     <Section>
-      <Heading eyebrow="GALERIA" title={title} />
+      <Heading eyebrow="Galeria" title={title} />
       <div className="gallery">
         {items.map((item) => (
           <ZoomPhoto

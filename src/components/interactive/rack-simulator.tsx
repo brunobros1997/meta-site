@@ -17,7 +17,7 @@ export function RackSimulator() {
       <div className="split mid">
         <div>
           <Heading
-            eyebrow="O MESMO PISO, MAIS PALETES"
+            eyebrow="O mesmo piso, mais paletes"
             title="Veja o que muda quando você sobe um nível"
           />
           <label className="faixa">
