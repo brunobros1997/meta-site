@@ -1,0 +1,601 @@
+/*
+ * Visual do site: cinzas de aço no lugar do branco, cantos arredondados, títulos sem maiúsculas e
+ * textos um pouco maiores. Carregado depois de site.css e movimento.css. As cores ficam em tokens.css.
+ */
+
+/* ---------- Textos ---------- */
+h1,
+.head h2,
+.fecho h2 {
+  text-transform: none;
+  letter-spacing: -0.005em;
+}
+h1 span {
+  color: inherit;
+}
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+.eyebrow::before {
+  content: none;
+}
+.eyebrow,
+.sec-soft .eyebrow,
+.link,
+.sec-soft .link,
+.mais,
+.post small,
+.post a:hover h3,
+.seg dt,
+.cross a,
+thead th,
+.conta output,
+.faq summary::after,
+.texto a:not(.btn):not(.aside-link) {
+  color: var(--primary-strong);
+}
+.fino,
+.cab time {
+  font-size: 15px;
+}
+.post small,
+.seg dt,
+.prod small {
+  font-size: 15px;
+}
+
+/* ---------- Cabeçalho e botões ---------- */
+.top {
+  border-bottom-color: transparent;
+}
+.main-nav {
+  border-bottom: 0;
+}
+.btn {
+  border-radius: var(--r-botao);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.btn:not(.dk, .recusar):hover {
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+}
+.btn.dk:hover {
+  background: var(--industrial-deep);
+}
+.chip,
+input:not([type="range"]),
+select,
+textarea,
+.setas button {
+  border-radius: var(--r-botao);
+}
+.setas button {
+  background: var(--card);
+  border-color: transparent;
+}
+.setas button:hover {
+  background: var(--industrial);
+}
+.cookies {
+  border-radius: var(--r-foto);
+}
+@media (width < 960px) {
+  .main-nav {
+    background: var(--industrial);
+    border-radius: 0 0 var(--r-painel) var(--r-painel);
+    box-shadow: 0 24px 32px -16px oklch(0 0 0 / 0.6);
+  }
+}
+@media (width >= 960px) {
+  .main-nav a {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Aberturas escuras ---------- */
+.hero,
+.cab,
+.prancha {
+  background: var(--industrial-deep);
+  border-radius: 0 0 var(--r-painel) var(--r-painel);
+}
+.hero {
+  overflow: hidden;
+}
+.dt-escuro {
+  --dt-f: oklch(0.235 0.008 255);
+  --dt-c: #9aa0a7;
+}
+.legenda {
+  color: #a9aeb5;
+}
+@media (width >= 960px) {
+  .hero::before {
+    background: linear-gradient(
+      90deg,
+      oklch(0.235 0.008 255 / 0.92) 38%,
+      oklch(0.235 0.008 255 / 0) 66%
+    );
+  }
+}
+
+/* ---------- Balão apoiado sobre a foto do topo: atalhos (início) ou medidas (produtos) ---------- */
+.balao {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  margin-top: -40px;
+  padding: 14px 18px;
+  background: var(--card);
+  border-radius: var(--r-painel);
+}
+.hero:has(+ .balao) .copy {
+  padding-bottom: 66px;
+}
+.balao:has(+ .sec-soft) {
+  margin-bottom: 56px;
+}
+.balao svg {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--primary);
+}
+.balao a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+.balao a:hover {
+  color: var(--primary-strong);
+}
+.balao > p {
+  display: none;
+}
+.medidas {
+  grid-template-columns: auto 1fr;
+  gap: 16px 14px;
+  padding: 18px;
+}
+.medidas > div {
+  display: grid;
+  align-content: start;
+  grid-template-columns: auto 1fr;
+  gap: 0 10px;
+}
+.medidas svg {
+  grid-row: span 2;
+  margin-top: 2px;
+}
+.medidas dt {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+.medidas dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.medidas dd small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.medidas .origem {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.medidas .origem svg {
+  margin-top: 0;
+}
+@media (width <= 380px) {
+  .balao {
+    padding-inline: 14px;
+  }
+  .balao a {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .balao svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (width >= 700px) and (width < 1200px) {
+  .balao.medidas {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+  }
+}
+@media (width >= 960px) {
+  .balao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: -48px;
+    padding: 22px 36px;
+  }
+  .hero:has(+ .balao) .copy {
+    padding-bottom: 104px;
+  }
+  .balao a {
+    font-size: 17px;
+  }
+}
+@media (width >= 1200px) {
+  .medidas {
+    align-items: flex-start;
+  }
+  .medidas dd {
+    font-size: 17px;
+  }
+  .medidas .origem {
+    align-self: stretch;
+    flex: none;
+    width: 176px;
+    padding: 0 0 0 24px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+  .balao > p {
+    display: block;
+    flex: none;
+    width: 225px;
+    padding-left: 24px;
+    border-left: 1px solid var(--border);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .balao {
+    animation: texto-entra 0.5s 0.28s var(--ease-settle) backwards;
+  }
+}
+
+/* ---------- Abertura: frase de apoio e região ---------- */
+.hero h1 {
+  text-wrap: balance;
+}
+.hero .frase {
+  margin-top: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.hero .frase + .lead {
+  margin-top: 8px;
+}
+.regiao {
+  display: flex;
+  gap: 8px;
+  max-width: 34em;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: balance;
+  color: var(--industrial-muted);
+}
+.regiao svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--primary-on-dark);
+}
+@media (width >= 960px) {
+  .hero .frase {
+    font-size: 22px;
+  }
+}
+/* Títulos longos das páginas de produto: menores, para o botão aparecer sem rolar. */
+.hero h1.longo {
+  font-size: 33px;
+}
+@media (width >= 960px) {
+  .hero h1.longo {
+    font-size: 58px;
+  }
+}
+@media (width < 960px) {
+  /* No topo do celular o botão da abertura já está à vista: o balão do WhatsApp espera a rolagem. */
+  .float {
+    transition:
+      opacity 0.25s,
+      visibility 0.25s;
+  }
+  html[data-topo] .float {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+.prod .ficha {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.cookies a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+@media (width >= 960px) {
+  .cookies {
+    width: 420px;
+  }
+}
+
+/* ---------- Rodapé e política de privacidade ---------- */
+.fale .atende {
+  max-width: 20em;
+  line-height: 1.5;
+}
+.site-footer .legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--industrial-line);
+  font-size: 15px;
+  color: var(--industrial-muted);
+}
+.site-footer .legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.politica .btn {
+  margin-top: 16px;
+}
+
+/* ---------- Produtos: painéis claros que se empilham ao rolar ---------- */
+.prod {
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: var(--r-painel);
+}
+.prod > div {
+  background: none;
+}
+.prod small {
+  color: var(--primary-strong);
+}
+.prod p {
+  color: var(--muted-foreground);
+  font-size: 17px;
+}
+.prod b {
+  width: fit-content;
+  margin-top: 20px;
+  padding: 13px 20px;
+  color: #fff;
+  background: var(--industrial);
+  border-radius: var(--r-botao);
+  transition: background 0.2s;
+}
+.prod:hover b {
+  background: var(--primary);
+}
+@media (width >= 960px) {
+  .escolha {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .prod {
+    display: grid;
+    grid-template: minmax(0, 1fr) / 1.2fr 1fr;
+    height: 430px;
+  }
+  .prod img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .prod > div {
+    align-self: center;
+    padding: 40px 56px;
+  }
+  .prod h3 {
+    margin: 4px 0 12px;
+    font-size: 46px;
+  }
+  .prod p {
+    font-size: 19px;
+  }
+}
+@media (width >= 960px) and (height >= 620px) {
+  .prod {
+    position: sticky;
+    top: 92px;
+    box-shadow: 0 -10px 28px -20px oklch(0.2 0.01 255 / 0.55);
+  }
+  .prod + .prod {
+    top: 108px;
+  }
+  /* Pelo teclado, o painel focado vem para a frente mesmo se já estiver coberto. */
+  .prod:focus-visible {
+    z-index: 1;
+  }
+}
+.outros article {
+  align-items: center;
+  padding: 16px;
+  background: var(--card);
+  border-radius: var(--r-painel);
+}
+.outros img {
+  border-radius: var(--r-foto);
+}
+
+/* ---------- Fotos ---------- */
+.pic,
+.foto,
+.gallery .zoom,
+.trilho .zoom,
+.aplica img,
+.post img,
+.corpo figure img,
+.texto img {
+  overflow: hidden;
+  border-radius: var(--r-foto);
+}
+.pic img {
+  border-radius: 0;
+}
+.pic:not(.plana) {
+  border-radius: var(--r-foto);
+}
+
+/* ---------- Diferenciais e formulário: de preto para aço ---------- */
+.sec-dark:not(.fecho) {
+  --line: var(--border);
+  background: var(--secondary);
+  color: var(--foreground);
+}
+.sec-dark:not(.fecho) .eyebrow {
+  color: var(--primary-strong);
+}
+.sec-dark:not(.fecho) :is(.sub, .lista p, .fino) {
+  color: var(--muted-foreground);
+}
+.sec-dark:not(.fecho) .lista li {
+  padding: 22px 0;
+  --primary-on-dark: var(--primary);
+}
+.sec-dark:not(.fecho) .lista li::before {
+  height: 3px;
+  border-radius: 2px;
+}
+.lista p {
+  font-size: 17px;
+}
+.pedido {
+  padding: 26px 20px;
+  background: var(--card);
+  border-radius: var(--r-painel);
+}
+@media (width >= 960px) {
+  .pedido {
+    padding: 36px;
+  }
+}
+
+/* ---------- Segmentos ---------- */
+.segs article {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: var(--r-painel);
+}
+.segs article > :not(img) {
+  margin-inline: 22px;
+}
+.segs article > .link {
+  margin-top: auto;
+  margin-bottom: 14px;
+  padding-top: 8px;
+}
+.segs h3 {
+  margin-top: 18px;
+}
+@media (width >= 960px) {
+  .segs {
+    gap: 26px;
+  }
+}
+
+/* ---------- Projetos ---------- */
+.troca {
+  gap: 4px;
+  padding: 4px;
+  background: var(--card);
+  border: 0;
+  border-radius: var(--r-foto);
+}
+.troca button {
+  border-radius: var(--r-botao);
+}
+.troca button[aria-pressed="true"] {
+  background: var(--industrial);
+}
+.folha {
+  border: 0;
+  border-radius: var(--r-foto);
+  overflow: hidden;
+}
+.mande li::before {
+  border-radius: 3px;
+}
+
+/* ---------- Artigos ---------- */
+.texto aside {
+  background: var(--industrial);
+  border-radius: var(--r-painel);
+}
+
+/* ---------- Chamada final: painel ---------- */
+.fecho {
+  padding-top: 0;
+  background: none;
+}
+.fecho .wrap {
+  padding: 40px 22px 28px;
+  background: var(--industrial);
+  border-radius: var(--r-painel);
+}
+.fecho .btn {
+  padding-inline: 16px;
+}
+.sec-soft + .fecho,
+.sec-dark + .fecho {
+  padding-top: 56px;
+}
+@media (width >= 960px) {
+  .fecho .wrap {
+    padding: 68px 64px;
+  }
+  .fecho .btn {
+    padding-inline: 32px;
+  }
+  .fecho h2 {
+    font-size: 50px;
+  }
+  .sec-soft + .fecho,
+  .sec-dark + .fecho {
+    padding-top: 92px;
+  }
+}
+.site-footer {
+  border-top: 0;
+  font-size: 16px;
+}

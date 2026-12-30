@@ -1,21 +1,24 @@
 import { siteConfig } from "@/config/site";
 
-const GENERIC_MESSAGE =
-  "Olá! Conheci a Otimiza Porta Pallet pelo site e gostaria de solicitar um orçamento. Preciso de informações sobre as soluções de armazenagem disponíveis.";
+export const PROJECT = "Projeto de armazenagem";
 
-function productMessage(product: string) {
-  return `Olá! Conheci a Otimiza Porta Pallet pelo site e gostaria de solicitar um orçamento para ${product}.`;
+/**
+ * Mensagem que chega no WhatsApp. `details` são as respostas das perguntas rápidas, uma por linha.
+ */
+export function productMessage(product?: string, details: string[] = []) {
+  const greeting = `Olá! Vi o site da ${siteConfig.name} e quero`;
+  let request = "um orçamento";
+  if (product === PROJECT) request = "um projeto de armazenagem para o meu galpão";
+  else if (product) request += ` de ${product}`;
+  return [`${greeting} ${request}.`, ...details].join("\n");
 }
 
-/** Monta o link wa.me para um número. Retorna null quando o número está vazio. */
-export function buildWhatsAppUrl(phoneNumber: string, product?: string): string | null {
+export function segmentMessage(segment: string) {
+  return `Olá! Vi o site da ${siteConfig.name} e quero falar sobre armazenagem para o segmento: ${segment}.`;
+}
+
+/** Monta o link wa.me. Retorna null quando o número está vazio. */
+export function buildWhatsAppUrl(phoneNumber: string, message: string): string | null {
   const digits = phoneNumber.replace(/\D/g, "");
-  if (!digits) return null;
-  const message = product ? productMessage(product) : GENERIC_MESSAGE;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
-}
-
-/** Link do WhatsApp comercial configurado em `siteConfig`. */
-export function getWhatsAppUrl(product?: string): string | null {
-  return buildWhatsAppUrl(siteConfig.whatsappNumber, product);
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null;
 }

@@ -1,8 +1,8 @@
 {
-  "name": "otimiza-site",
+  "name": "meta-site",
   "private": true,
   "version": "1.0.0",
-  "description": "Landing page da Otimiza Porta Pallet: porta pallets, mini porta pallets, mezaninos e soluções de armazenagem.",
+  "description": "Site da Meta Porta Pallet: porta pallets, mini porta pallets, mezaninos e projetos de armazenagem.",
   "sideEffects": false,
   "type": "module",
   "scripts": {
@@ -26,6 +26,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.575.0",
+    "marked": "^18.4.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwind-merge": "^3.5.0"
