@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "otimiza-site",
+      "name": "meta-site",
       "dependencies": {
         "@fontsource-variable/manrope": "^5.2.8",
         "@fontsource/barlow-condensed": "^5.2.8",
