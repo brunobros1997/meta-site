@@ -107,7 +107,7 @@ conversão), os dois com a página e as UTMs do anúncio.
 
 **Adicionar uma foto.** Salve `nome.webp` (até 1200 px) e `nome-p.webp` (640 px) em
 `src/assets/images` e registre as medidas em `src/content/images.ts`. Foto de abertura de página pode ter
-também `nome-abertura.webp` (828 × 552 px, deitada), que é a versão usada no celular.
+também `nome-abertura.webp` (828 × 788 px), que é a versão usada no celular.
 
 **Criar uma página de produto.** Copie `src/routes/mini-porta-pallet.tsx` e
 `src/content/mini-porta-pallet.ts`, ajuste os textos e inclua a página em

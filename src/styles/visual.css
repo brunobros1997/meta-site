@@ -321,6 +321,15 @@ textarea,
     font-size: 58px;
   }
 }
+@media (width < 700px) {
+  /* A foto usa toda a altura que sobra da tela depois do título e do botão, que continua à vista. */
+  .hero .bg {
+    height: clamp(170px, calc(100svh - 470px), 340px);
+  }
+  .hero .copy {
+    padding-top: 20px;
+  }
+}
 @media (width < 960px) {
   /* No topo do celular o botão da abertura já está à vista: o balão do WhatsApp espera a rolagem. */
   .float {
