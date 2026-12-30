@@ -24,7 +24,7 @@ export const portaPalletSpecs: Spec[] = [
 
 export const miniPortaPalletSpecs: Spec[] = [
   { icon: MoveVertical, label: "Altura", value: "1 a 3 metros" },
-  { icon: Weight, label: "Capacidade", value: "250 ou 500 kg" },
+  { icon: Weight, label: "Capacidade", value: "250 ou 500 kg", note: "por nível" },
   { icon: MoveHorizontal, label: "Profundidade", value: "60 ou 80 cm" },
   { icon: Layers, label: "Forração", value: "Madeira ou metal" },
 ];

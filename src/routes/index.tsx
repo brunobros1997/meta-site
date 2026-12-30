@@ -75,7 +75,7 @@ function HomePage() {
               <small>Com as mãos</small>
               <h3>Mini Porta Pallet</h3>
               <p>Para caixas, peças e itens separados um a um.</p>
-              <p className="ficha">1 a 3 m de altura, 250 ou 500 kg</p>
+              <p className="ficha">1 a 3 m de altura, 250 ou 500 kg por nível</p>
               <b>
                 Ver Mini Porta Pallet <Arrow />
               </b>

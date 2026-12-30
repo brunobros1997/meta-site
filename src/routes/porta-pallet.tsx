@@ -29,7 +29,7 @@ function PortaPalletPage() {
         title="Porta pallet em Goiânia e região, sob medida para o seu galpão"
         subtitle="Antes de alugar outro galpão, use a altura do seu."
         text="O porta pallet guarda sua carga em níveis, com acesso direto a cada palete. Cabe mais no mesmo piso, e o corredor volta a ser corredor."
-        cta="Quero saber quanto cabe"
+        cta="Organizar meu estoque"
         product="Porta Pallet"
         photo="porta-pallet-galpao-alto"
       />

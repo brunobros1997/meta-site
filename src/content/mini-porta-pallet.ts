@@ -60,7 +60,7 @@ export const questions: Question[] = [
   {
     question: "Quanto peso aguenta?",
     answer:
-      "Há versões de 250 kg e de 500 kg. Informe o peso do que vai guardar para indicarmos a certa.",
+      "250 kg ou 500 kg por nível, conforme a versão. Informe o peso do que vai guardar para indicarmos a certa.",
   },
   {
     question: "Preciso de empilhadeira?",
